@@ -4,7 +4,8 @@ const bar = document.getElementById("bar"), hero = document.getElementById("home
 const nav = $(".bar nav a").map(a => [a, document.querySelector(a.getAttribute("href"))]);
 const motion = root.classList.contains("motion");
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => 1 - (1 - x) ** 3;
-if (motion) $(".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
+const phone = matchMedia("(max-width:800px)");
+if (motion) $(phone.matches ? ".who h2,.who>div,.name,.txt,.did h3,.duo,.list h2,.list li,.hist dl>div,.call" : ".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
 const arts = $(".art"), lits = $(".lit"), layer = s => [...s.querySelectorAll(".sky,.hill,h1")];
 const heroL = layer(hero), duskL = layer(dusk);
 let mx = 0, my = 0, tx = 0, ty = 0, queued = false;
@@ -21,7 +22,7 @@ const films = $(".film").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=8`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=9`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -42,6 +43,24 @@ const films = $(".film").map(el => {
   } };
 });
 
+// 휴대폰: 한 일 카드는 겹겹이 쌓이고, 사진은 스크롤에 맞춰 옆으로 훑거나 넓어진다
+const decks = $(".did ul").map(u => [...u.children]), passing = $(".photo,.proof figure,.trio");
+decks.forEach(d => d.forEach((c, i) => c.style.setProperty("--i", i)));
+function even() {
+  decks.forEach(d => { d.forEach(c => c.style.removeProperty("--h")); if (motion && phone.matches) { const h = Math.max(...d.map(c => c.offsetHeight)); d.forEach(c => c.style.setProperty("--h", h + "px")); } });
+}
+even(); document.fonts.ready.then(even); phone.addEventListener("change", even);
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; even(); } });
+function small(H) {
+  const D = decks.map(d => d.map(c => c.getBoundingClientRect())), P = passing.map(e => e.getBoundingClientRect());
+  D.forEach((R, k) => { if (R[0].top < H * 1.5 && R.at(-1).bottom > -H) R.forEach((r, i) => { if (R[i + 1]) decks[k][i].style.setProperty("--q", clamp(1 - (R[i + 1].top - r.top) / r.height).toFixed(3)); }); });
+  P.forEach((r, i) => {
+    if (r.top > H * 1.2 || r.bottom < -H * .2) return;
+    const s = passing[i].style, v = clamp((H - r.top) / (H + r.height));
+    s.setProperty("--v", v.toFixed(3)); s.setProperty("--p", clamp((v - .22) / .56).toFixed(3)); s.setProperty("--w", ease(clamp((H * .95 - r.top) / (H * .8))).toFixed(3));
+  });
+}
+
 function frame() {
   queued = false;
   const H = innerHeight, y = scrollY;
@@ -56,7 +75,7 @@ function frame() {
     const [sky, name, hill] = heroL;
     sky.style.transform = `translate(${mx * -8}px,${y * .42 + my * -5}px)`;
     name.style.transform = `translate(${mx * -15}px,${y * .3 + my * -9}px)`;
-    hill.style.transform = `translate(${mx * -30}px,${y * .06 + my * -14}px)`;
+    hill.style.transform = `translate(${mx * -30}px,${y * .06 + my * -14}px)${phone.matches ? ` scale(${1 + y / H * .22})` : ""}`;
   }
   const d = dusk.getBoundingClientRect();
   if (d.top < H) {
@@ -64,6 +83,7 @@ function frame() {
     duskL[0].style.transform = `translate(${mx * -8}px,${p * -12}vh)`;
   }
   films.forEach(f => f.tick(H));
+  if (phone.matches) small(H);
   // 읽고 나서 쓴다
   const A = arts.map(e => e.getBoundingClientRect()), L = lits.map(e => e.parentElement.getBoundingClientRect().top + e.offsetTop - (e.offsetParent === e.parentElement ? 0 : e.parentElement.offsetTop));
   arts.forEach((e, i) => {
@@ -74,7 +94,7 @@ function frame() {
     if (e.querySelector(".glow")) e.style.setProperty("--g", clamp((p - .52) / .36).toFixed(3));
     const im = e.querySelector(".panel img"); if (im) im.style.transform = `translateY(${((p - 1) * 4).toFixed(2)}%)`;
   });
-  lits.forEach((e, i) => { if (L[i] < H * 1.2) e.style.setProperty("--c", clamp((H - L[i]) / (H * .3)).toFixed(3)); });
+  lits.forEach((e, i) => { if (L[i] < H * 1.2) { const c = clamp((H - L[i]) / (H * .3)).toFixed(3); if (e.lit !== c) e.style.setProperty("--c", e.lit = c); } });
   if (Math.abs(tx - mx) + Math.abs(ty - my) > .004 && (y < H || d.top < H)) ask();
 }
 function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }

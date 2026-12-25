@@ -98,7 +98,7 @@ html:has(dialog[open]){overflow:hidden}
 .shot{position:relative;display:grid;place-items:center}
 .shot>*{grid-area:1/1;position:relative;height:min(90svh,860px,66vw);width:auto;max-width:none}
 .shot canvas{display:none}
-.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=8) center/cover}
+.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=9) center/cover}
 .side .shot{order:2}.side .shot>*{height:min(82svh,46vw,820px)}
 .steps{display:grid;gap:clamp(28px,5.5vh,56px)}
 .steps h3{font-size:clamp(28px,3vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.2;margin-bottom:.35em}
@@ -145,6 +145,7 @@ html:has(dialog[open]){overflow:hidden}
 .win li.wait button{box-shadow:inset 0 0 0 1px var(--me)}
 .win button:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
 
+.list{overflow-x:clip}
 .list .in{padding:clamp(80px,14vh,150px) var(--pad) 0}
 .hist .in{padding-bottom:clamp(60px,9vh,100px)}
 .list h2{margin-bottom:.8em}
@@ -212,6 +213,21 @@ html:has(dialog[open]){overflow:hidden}
   .wins{grid-template-columns:minmax(0,1fr)}
   .motion .pin{align-content:start;padding-top:74px}
   .motion .two .shot{bottom:auto}.motion .two .shot>*{height:66svh;object-position:33% 0}
+  /* 휴대폰: 스크롤마다 무언가 움직이게 한다. --v는 화면을 지나가는 정도, --q는 다음 카드에 덮인 정도 */
+  .motion .steps li>*{translate:0 26px;transition:translate .5s cubic-bezier(.16,.8,.3,1)}.motion .steps li.now>*{translate:0 0}
+  .motion .steps li,.motion .wide .steps li{transition:opacity .12s}.motion .steps li.now,.motion .wide .steps li.now{transition:opacity .35s .12s}
+  .motion .side .pin{align-content:center;padding-top:56px}
+  .motion .name h2{transform:translateX(calc((1 - var(--c,1))*55vw))}
+  .motion .did{display:block}.motion .did h3{padding-bottom:22px;font-size:30px}
+  .motion .did li{position:sticky;top:calc(78px + var(--i,0)*9px);display:block;min-height:max(29svh,var(--h,0px));padding:26px 24px 30px;border:1px solid #3a3d49;border-radius:18px;background:#15171e;transform:scale(calc(1 - var(--q,0)*.06));transform-origin:50% 0}
+  .motion .did li+li{margin-top:15svh}
+  .motion .did li>*{opacity:calc(1 - var(--q,0)*.75)}
+  .motion .did h4{font-size:27px;font-weight:900;letter-spacing:-.035em;line-height:1.3;margin-bottom:14px}
+  .motion .photo{padding-inline:0}.motion .photo img{height:min(76svh,125vw);object-fit:cover;object-position:calc(20% + var(--v,.5)*60%) 50%;clip-path:inset(calc((1 - var(--w,1))*16%) calc((1 - var(--w,1))*18%) round calc((1 - var(--w,1))*28px))}
+  .motion .proof{padding-inline:0}.motion .proof figcaption{padding:0 var(--pad)}.motion .proof figure+figure{margin-top:24px}
+  .motion .proof img{height:62vw;object-fit:cover;object-position:calc(var(--p,.5)*100%) 50%;border-radius:0!important}
+  .motion .trio img{width:100%;margin:0;height:118vw;object-fit:cover;object-position:calc(6% + var(--p,.5)*88%) 50%}
+  .motion .list li.lit{transform:translateX(calc((1 - var(--c,1))*64px))}
   .motion .steps li{grid-area:1/1;opacity:0}
   .list li{grid-template-columns:minmax(0,1fr)}
   .did{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:44px}.did li{grid-template-columns:minmax(0,1fr)}.did h3{padding:0}
