@@ -52,12 +52,22 @@ h1{position:absolute;inset:0;font-weight:400}
 .intro h2,.list h2{font-size:clamp(36px,5.4vw,92px)}
 .who{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5vw;align-items:end}
 .who p{color:#cfccc5;max-width:33em}.who p+p{margin-top:1em}
-/* 나를 말하는 낱말들 */
-.keys{margin-top:clamp(56px,11vh,120px)}
-.keys li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 5vw;align-items:center;padding:clamp(8px,1.3vh,16px) 0;border-top:1px solid #ffffff24}
-.keys a{justify-self:start;font-weight:900;font-size:clamp(44px,7.4vw,124px);line-height:1.18;letter-spacing:-.05em;color:var(--cream);text-decoration:none}
-.keys a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
-.keys p{color:#cfccc5;max-width:33em}
+/* 목차: 버튼을 누르면 화면 전체로 열린다 */
+button.btn{font:700 15px/1.75 Pre,sans-serif;color:inherit;background:none;cursor:pointer}button.btn:hover{background:var(--cream);color:#000}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+.end{display:flex;align-items:center;gap:clamp(8px,1.4vw,22px)}.bar .end{gap:8px}
+html:has(dialog[open]){overflow:hidden}
+#toc{width:100%;height:100%;max-width:none;max-height:none;border:0;color:inherit;background:#000;padding:0 var(--pad) 28px;overflow-y:auto;overscroll-behavior:contain}
+#toc::backdrop{background:#000}
+.motion #toc[open]{animation:show .25s both}
+.tophead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:#000}
+.tophead h2{font-size:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;padding-top:clamp(8px,3vh,36px)}
+.go a{display:inline-block;font-weight:900;font-size:clamp(26px,min(4vw,6svh),60px);line-height:1.28;letter-spacing:-.04em;color:var(--cream);text-decoration:none}
+.go a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.keys{display:grid;gap:clamp(12px,2.2vh,24px);align-content:start}
+.keys a{font-weight:700;font-size:19px;text-decoration:none}.keys a:hover{text-decoration:underline}
+.keys p{color:#cfccc5;font-size:16px;line-height:1.65;max-width:33em}
 
 /* 프로젝트: 액자보다 큰 그림이 앞으로 튀어나온다 */
 .peak{position:relative;padding:clamp(66px,9vh,100px) 0 clamp(70px,12vh,130px);overflow-x:clip}
@@ -88,7 +98,7 @@ h1{position:absolute;inset:0;font-weight:400}
 .shot{position:relative;display:grid;place-items:center}
 .shot>*{grid-area:1/1;position:relative;height:min(90svh,860px,66vw);width:auto;max-width:none}
 .shot canvas{display:none}
-.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=7) center/cover}
+.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=8) center/cover}
 .side .shot{order:2}.side .shot>*{height:min(82svh,46vw,820px)}
 .steps{display:grid;gap:clamp(28px,5.5vh,56px)}
 .steps h3{font-size:clamp(28px,3vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.2;margin-bottom:.35em}
@@ -192,7 +202,7 @@ h1{position:absolute;inset:0;font-weight:400}
   .cap{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:-34px}
   .flip .name{order:0;text-align:left}.flip .what{margin-left:0}
   .name h2{font-size:clamp(76px,24vw,170px)}
-  .who,.keys li{grid-template-columns:minmax(0,1fr);gap:22px}.keys li{gap:0;padding:12px 0 20px}.keys a{font-size:clamp(48px,15vw,96px)}
+  .who,.cols{grid-template-columns:minmax(0,1fr);gap:22px}.cols{gap:40px}.go a{font-size:32px;line-height:1.4}.edge.top nav{display:none}.edge.top{padding-block:8px}
   .pin,.wide .steps{grid-template-columns:minmax(0,1fr);gap:22px}
   .shot>*{height:min(58svh,560px)}.phone .shot::before{inset:14% 0}
   .side .shot{order:0}.side .shot>*{height:min(52svh,96vw)}

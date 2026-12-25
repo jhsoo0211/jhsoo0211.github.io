@@ -4,7 +4,7 @@ const bar = document.getElementById("bar"), hero = document.getElementById("home
 const nav = $(".bar nav a").map(a => [a, document.querySelector(a.getAttribute("href"))]);
 const motion = root.classList.contains("motion");
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => 1 - (1 - x) ** 3;
-if (motion) $(".who h2,.who>div,.keys li,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
+if (motion) $(".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
 const arts = $(".art"), lits = $(".lit"), layer = s => [...s.querySelectorAll(".sky,.hill,h1")];
 const heroL = layer(hero), duskL = layer(dusk);
 let mx = 0, my = 0, tx = 0, ty = 0, queued = false;
@@ -21,7 +21,7 @@ const films = $(".film").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=7`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=8`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -114,3 +114,8 @@ frame();
   if (motion) setInterval(() => { if (!byHand && seen) { show[step++ % show.length](); draw(); } }, 1700); else press(0, 2), press(1, 2);
   draw();
 }
+
+// 목차: 링크를 누르면 닫고 그 자리로 간다. Esc로도 닫힌다.
+const toc = document.getElementById("toc");
+$("[data-toc]").forEach(b => b.addEventListener("click", () => { toc.showModal(); toc.scrollTop = 0; }));
+toc.addEventListener("click", e => { if (e.target.closest("a,[data-close]")) toc.close(); });
