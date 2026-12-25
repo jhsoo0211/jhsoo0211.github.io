@@ -5,7 +5,7 @@ const nav = $(".bar nav a").map(a => [a, document.querySelector(a.getAttribute("
 const motion = root.classList.contains("motion");
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => 1 - (1 - x) ** 3;
 const phone = matchMedia("(max-width:800px)");
-if (motion) $(phone.matches ? ".who h2,.who>div,.name,.txt,.did h3,.duo,.list h2,.list li,.hist dl>div,.call" : ".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
+if (motion) $(phone.matches ? ".who h2,.who>div,.name,.txt,.did h3,.duo,.list h2,.list li,.call" : ".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
 const arts = $(".art"), lits = $(".lit"), layer = s => [...s.querySelectorAll(".sky,.hill,h1")];
 const heroL = layer(hero), duskL = layer(dusk);
 let mx = 0, my = 0, tx = 0, ty = 0, queued = false;
@@ -22,7 +22,7 @@ const films = $(".film").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=9`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=10`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -139,3 +139,9 @@ frame();
 const toc = document.getElementById("toc");
 $("[data-toc]").forEach(b => b.addEventListener("click", () => { toc.showModal(); toc.scrollTop = 0; }));
 toc.addEventListener("click", e => { if (e.target.closest("a,[data-close]")) toc.close(); });
+
+// 기기 설정이 움직임을 줄여 두었으면 여기서만 켜고 끌 수 있다
+{
+  const b = document.getElementById("sway"); if (motion) b.textContent = "모션 끄기";
+  b.addEventListener("click", () => { try { localStorage.motion = motion ? "off" : "on"; } catch {} location.reload(); });
+}
