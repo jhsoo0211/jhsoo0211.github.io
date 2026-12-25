@@ -5,13 +5,13 @@ const nav = $(".bar nav a").map(a => [a, document.querySelector(a.getAttribute("
 const motion = root.classList.contains("motion");
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => 1 - (1 - x) ** 3;
 const phone = matchMedia("(max-width:800px)");
-if (motion) $(phone.matches ? ".who h2,.who>div,.name,.txt,.did h3,.duo,.list h2,.list li,.call" : ".who h2,.who>div,.name,.txt,.did,.photo,.proof,.trio,.duo,.call").forEach(e => e.classList.add("lit"));
+if (motion) $(phone.matches ? ".who h2,.who>div,.name,.txt,.did h3,.duo,.list h2,.list li,.call" : ".who h2,.who>div,.name,.txt,.did,.photo,.proof,.duo,.call").forEach(e => e.classList.add("lit"));
 const arts = $(".art"), lits = $(".lit"), layer = s => [...s.querySelectorAll(".sky,.hill,h1")];
 const heroL = layer(hero), duskL = layer(dusk);
 let mx = 0, my = 0, tx = 0, ty = 0, queued = false;
 
 // 장면: 가까워지면 그림을 받아 두고, 스크롤 위치에 맞는 한 장을 그린다. 멀어지면 메모리를 비운다.
-const films = $(".film").map(el => {
+const films = $(".film:not(.still)").map(el => {
   const shot = el.querySelector(".shot"), cv = shot.querySelector("canvas"), pen = cv.getContext("2d"), says = [...el.querySelectorAll(".steps li")];
   const n = +el.dataset.n, cuts = el.dataset.cut.split(",").map(Number), W = cv.width, small = innerWidth <= 800 ? Math.min(1, 620 / W) : 1;
   let got = null, shown = -1;
@@ -22,7 +22,7 @@ const films = $(".film").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=10`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=11`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -44,7 +44,7 @@ const films = $(".film").map(el => {
 });
 
 // 휴대폰: 한 일 카드는 겹겹이 쌓이고, 사진은 스크롤에 맞춰 옆으로 훑거나 넓어진다
-const decks = $(".did ul").map(u => [...u.children]), passing = $(".photo,.proof figure,.trio");
+const decks = $(".did ul").map(u => [...u.children]), passing = $(".photo,.proof figure");
 decks.forEach(d => d.forEach((c, i) => c.style.setProperty("--i", i)));
 function even() {
   decks.forEach(d => { d.forEach(c => c.style.removeProperty("--h")); if (motion && phone.matches) { const h = Math.max(...d.map(c => c.offsetHeight)); d.forEach(c => c.style.setProperty("--h", h + "px")); } });
@@ -59,6 +59,24 @@ function small(H) {
     const s = passing[i].style, v = clamp((H - r.top) / (H + r.height));
     s.setProperty("--v", v.toFixed(3)); s.setProperty("--p", clamp((v - .22) / .56).toFixed(3)); s.setProperty("--w", ease(clamp((H * .95 - r.top) / (H * .8))).toFixed(3));
   });
+}
+
+// 사진 장면: 그림마다 적어 둔 "진행:값"을 따라 나타나고, 커지고, 번진다
+const road = s => { const k = s.split(",").map(x => x.split(":").map(Number)); return t => { let i = k.findIndex(p => p[0] >= t); if (i < 0) return k.at(-1)[1]; if (!i) return k[0][1]; const [a, x] = k[i - 1], [b, y] = k[i], u = (t - a) / (b - a); return x + (y - x) * u * u * (3 - 2 * u); }; };
+const stills = $(".film.still").map(el => ({ el, says: [...el.querySelectorAll(".steps li")], cuts: el.dataset.cut ? el.dataset.cut.split(",").map(Number) : [], pics: [...el.querySelectorAll(".shot img")].map(m => ({ m, o: road(m.dataset.o), z: road(innerWidth <= 800 && m.dataset.zm || m.dataset.z), r: m.dataset.r && road(m.dataset.r) })) }));
+function still(H) {
+  for (const f of stills) {
+    const r = f.el.getBoundingClientRect();
+    if (r.top > H * 2 || r.bottom < -H) continue;
+    if (!f.eager) { f.eager = true; f.pics.forEach(p => p.m.loading = "eager"); }
+    const t = clamp(-r.top / (r.height - H)), now = f.cuts.filter(c => t >= c).length;
+    f.says.forEach((e, i) => e.classList.toggle("now", i === now));
+    f.pics.forEach(({ m, o, z, r }) => {
+      const a = o(t); m.style.opacity = a.toFixed(3); m.style.visibility = a ? "" : "hidden"; m.style.transform = `scale(${z(t).toFixed(4)})`;
+      if (r) m.style.setProperty("--r", (r(t) * 100).toFixed(1) + "%");
+    });
+    f.el.style.setProperty("--t", t.toFixed(3));
+  }
 }
 
 function frame() {
@@ -82,7 +100,7 @@ function frame() {
     const p = d.top / H;
     duskL[0].style.transform = `translate(${mx * -8}px,${p * -12}vh)`;
   }
-  films.forEach(f => f.tick(H));
+  films.forEach(f => f.tick(H)); still(H);
   if (phone.matches) small(H);
   // 읽고 나서 쓴다
   const A = arts.map(e => e.getBoundingClientRect()), L = lits.map(e => e.parentElement.getBoundingClientRect().top + e.offsetTop - (e.offsetParent === e.parentElement ? 0 : e.parentElement.offsetTop));

@@ -98,7 +98,7 @@ html:has(dialog[open]){overflow:hidden}
 .shot{position:relative;display:grid;place-items:center}
 .shot>*{grid-area:1/1;position:relative;height:min(90svh,860px,66vw);width:auto;max-width:none}
 .shot canvas{display:none}
-.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=10) center/cover}
+
 .side .shot{order:2}.side .shot>*{height:min(82svh,46vw,820px)}
 .steps{display:grid;gap:clamp(28px,5.5vh,56px)}
 .steps h3{font-size:clamp(28px,3vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.2;margin-bottom:.35em}
@@ -120,6 +120,16 @@ html:has(dialog[open]){overflow:hidden}
 .motion .wide .steps li{grid-area:1/1;opacity:0;align-self:end}.motion .wide .steps li.now{opacity:1}
 .wide .steps h3{font-size:clamp(40px,6.4vw,108px)}.wide .steps p{color:#efece5;max-width:32em}
 
+/* 사진 장면: 겹쳐 둔 그림이 스크롤에 따라 바뀐다 */
+.wide.still .shot,.phone.still .shot{overflow:hidden}
+.still .shot img:not(:last-child){display:none}
+.motion .still .shot img{display:block;will-change:transform,opacity}
+.phone .shot{height:min(84svh,900px)}.phone .shot img,.motion .phone .shot img{width:100%;height:100%;object-fit:cover}
+html:not(.motion) .phone .shot img:nth-child(1){display:block}html:not(.motion) .phone .shot img:last-child{display:none}
+.motion .still img[src*="/d"]{transform-origin:50% 60%}
+.motion .still img[data-r]{--e:14%;-webkit-mask-image:radial-gradient(circle at 48% 48%,#000 calc(var(--r,0%)*1.1 - var(--e)),transparent calc(var(--r,0%)*1.1));mask-image:radial-gradient(circle at 48% 48%,#000 calc(var(--r,0%)*1.1 - var(--e)),transparent calc(var(--r,0%)*1.1))}
+.motion .pull{height:230svh}
+
 /* 실제 제품 사진, 게임, 화면 */
 .photo{padding:clamp(56px,9vh,96px) var(--pad) 0}.photo img{width:100%}
 .proof{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:end;padding:clamp(56px,9vh,96px) var(--pad) 0}
@@ -127,7 +137,6 @@ html:has(dialog[open]){overflow:hidden}
 .proof figcaption{font-size:16px;line-height:1.6;color:var(--dim);margin-top:14px;max-width:44em}
 .play .shot>*{border-radius:22px;box-shadow:0 0 0 10px #10131b,0 0 0 11px #3b4154,0 40px 80px #0009}
 .motion .play{height:460svh}.play .steps h3 a{text-decoration-thickness:2px;text-underline-offset:.2em}
-.trio{padding-top:clamp(40px,7vh,80px)}.trio img{width:min(100%,1500px);margin:0 auto}
 .duo{padding:clamp(56px,9vh,96px) var(--pad) 0}
 .hint{font-size:clamp(20px,1.9vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.5;margin-bottom:24px}
 .tiny{font-size:15px;color:var(--dim);margin-top:14px}
@@ -206,12 +215,11 @@ html:has(dialog[open]){overflow:hidden}
   .name h2{font-size:clamp(76px,24vw,170px)}
   .who,.cols{grid-template-columns:minmax(0,1fr);gap:22px}.cols{gap:40px}.go a{font-size:32px;line-height:1.4}.edge.top nav{display:none}.edge.top{padding-block:8px}
   .pin,.wide .steps{grid-template-columns:minmax(0,1fr);gap:22px}
-  .shot>*{height:min(58svh,560px)}.phone .shot::before{inset:14% 0}
+  .shot>*{height:min(58svh,560px)}
   .side .shot{order:0}.side .shot>*{height:min(52svh,96vw)}
   .motion .film{height:340svh}.motion .two{height:260svh}
   .proof{grid-template-columns:minmax(0,1fr)}.motion .play{height:420svh}
-  .trio{overflow:hidden}.trio img{width:150%;max-width:none;margin-left:-25%}
-  .wins{grid-template-columns:minmax(0,1fr)}
+    .wins{grid-template-columns:minmax(0,1fr)}
   .motion .pin{align-content:start;padding-top:74px}
   .motion .two .shot{bottom:auto}.motion .two .shot>*{height:66svh;object-position:33% 0}
   /* 휴대폰: 스크롤마다 무언가 움직이게 한다. --v는 화면을 지나가는 정도, --q는 다음 카드에 덮인 정도 */
@@ -227,8 +235,9 @@ html:has(dialog[open]){overflow:hidden}
   .motion .photo{padding-inline:0}.motion .photo img{height:min(76svh,125vw);object-fit:cover;object-position:calc(20% + var(--v,.5)*60%) 50%;clip-path:inset(calc((1 - var(--w,1))*16%) calc((1 - var(--w,1))*18%) round calc((1 - var(--w,1))*28px))}
   .motion .proof{padding-inline:0}.motion .proof figcaption{padding:0 var(--pad)}.motion .proof figure+figure{margin-top:24px}
   .motion .proof img{height:62vw;object-fit:cover;object-position:calc(var(--p,.5)*100%) 50%;border-radius:0!important}
-  .motion .trio img{width:100%;margin:0;height:118vw;object-fit:cover;object-position:calc(6% + var(--p,.5)*88%) 50%}
   .motion .list li.lit{transform:translateX(calc((1 - var(--c,1))*64px))}
+  .phone .shot{height:62svh;margin-inline:calc(var(--pad)*-1)}.motion .phone .pin{padding-top:58px}
+  .motion .pull{height:260svh}.motion .pull .shot img{object-position:calc(4% + var(--t,.5)*92%) 50%}
   .motion .steps li{grid-area:1/1;opacity:0}
   .list li{grid-template-columns:minmax(0,1fr)}
   .did{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:44px}.did li{grid-template-columns:minmax(0,1fr)}.did h3{padding:0}
