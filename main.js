@@ -4,7 +4,7 @@ const bar = document.getElementById("bar"), hero = document.getElementById("home
 const nav = $(".bar nav a").map(a => [a, document.querySelector(a.getAttribute("href"))]);
 const motion = root.classList.contains("motion");
 const clamp = x => Math.min(1, Math.max(0, x)), ease = x => 1 - (1 - x) ** 3;
-if (motion) $(".intro h2,.intro>p,.nums,.name,.txt,.call").forEach(e => e.classList.add("lit"));
+if (motion) $(".intro h2,.intro>p,.nums,.name,.txt,.did,.call").forEach(e => e.classList.add("lit"));
 const arts = $(".art"), lits = $(".lit"), layer = s => [...s.querySelectorAll(".sky,.hill,h1")];
 const heroL = layer(hero), duskL = layer(dusk);
 const turn = document.getElementById("turn"), phone = turn.querySelector(".phone"), cv = phone.querySelector("canvas"), pen = cv.getContext("2d"), says = $(".steps li");
@@ -51,7 +51,7 @@ function frame() {
 function spin(H) {
   const r = turn.getBoundingClientRect(); if (r.top > H * 2.5 || r.bottom < -H) return;
   if (!sheets.length) for (let i = 0; i < FRAMES / PER; i++) {
-    const im = new Image(); im.src = `img/phone-${i}.webp?v=5`; sheets.push(null);
+    const im = new Image(); im.src = `img/phone-${i}.webp?v=6`; sheets.push(null);
     im.decode().then(() => createImageBitmap(im)).then(b => { sheets[i] = b; shown = -1; ask(); }, () => {});
   }
   const f = Math.round(clamp(-r.top / (r.height - H)) * (FRAMES - 1)), s = sheets[f / PER | 0], k = f % PER;
