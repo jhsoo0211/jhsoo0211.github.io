@@ -46,14 +46,18 @@ h1{position:absolute;inset:0;font-weight:400}
 .edge.top nav a+a{margin-left:clamp(20px,3vw,48px)}
 .edge.l{left:clamp(20px,2.8vw,60px);top:14svh}
 .edge.r{right:clamp(20px,2.8vw,60px);top:14svh;text-align:right}
+.edge.l,.edge.r{font-size:clamp(20px,2vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.38}
 
 .intro{padding:clamp(100px,17vh,170px) var(--pad) clamp(30px,6vh,64px)}
 .intro h2,.list h2{font-size:clamp(36px,5.4vw,92px)}
-.intro>p{max-width:35em;margin-top:1.8em;color:#cfccc5}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(48px,9vh,90px);border-top:1px solid #ffffff2b;padding-top:26px;max-width:1080px}
-.nums div{display:flex;flex-direction:column}
-.nums dd{font:400 clamp(44px,5vw,78px)/1 Gothic,sans-serif;color:var(--cream)}
-.nums dt{color:var(--dim);font-size:15px;margin-top:8px}
+.who{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5vw;align-items:end}
+.who p{color:#cfccc5;max-width:33em}.who p+p{margin-top:1em}
+/* 나를 말하는 낱말들 */
+.keys{margin-top:clamp(56px,11vh,120px)}
+.keys li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4px 5vw;align-items:center;padding:clamp(8px,1.3vh,16px) 0;border-top:1px solid #ffffff24}
+.keys a{justify-self:start;font-weight:900;font-size:clamp(44px,7.4vw,124px);line-height:1.18;letter-spacing:-.05em;color:var(--cream);text-decoration:none}
+.keys a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.keys p{color:#cfccc5;max-width:33em}
 
 /* 프로젝트: 액자보다 큰 그림이 앞으로 튀어나온다 */
 .peak{position:relative;padding:clamp(66px,9vh,100px) 0 clamp(70px,12vh,130px);overflow-x:clip}
@@ -79,20 +83,57 @@ h1{position:absolute;inset:0;font-weight:400}
 .did li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:4px 3vw;padding:17px 0;border-top:1px solid #ffffff24}
 .did h4{font-size:18px;line-height:1.65}
 .did p{color:#cfccc5;max-width:38em}
-/* 블렌더로 만든 휴대폰이 스크롤에 맞춰 돈다 */
+/* 스크롤에 맞춰 그림을 한 장씩 넘기는 장면 */
 .pin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:clamp(60px,10vh,110px) var(--pad) 0}
-.phone{position:relative;display:grid;place-items:center}
-.phone::before{content:"";position:absolute;inset:17% 4% 17%;background:url(img/dusk-bg.webp?v=6) 12% 78%/230% auto}
-.phone>*{grid-area:1/1;position:relative;height:min(84svh,780px);width:auto}
-.phone canvas{display:none}
+.shot{position:relative;display:grid;place-items:center}
+.shot>*{grid-area:1/1;position:relative;height:min(90svh,860px,66vw);width:auto;max-width:none}
+.shot canvas{display:none}
+.phone .shot::before{content:"";position:absolute;inset:17% 2% 17%;background:url(img/city.webp?v=7) center/cover}
+.side .shot{order:2}.side .shot>*{height:min(82svh,46vw,820px)}
 .steps{display:grid;gap:clamp(28px,5.5vh,56px)}
 .steps h3{font-size:clamp(28px,3vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.2;margin-bottom:.35em}
 .steps p{color:#cfccc5;max-width:30em}
-.motion .turn{height:380svh;margin-top:6vh}
+.motion .film{height:380svh;margin-top:6vh}.motion .two{height:290svh}
 .motion .pin{position:sticky;top:0;height:100svh;padding-top:64px}
-.motion .phone.ready canvas{display:block}.motion .phone.ready img{visibility:hidden}
+.motion .ready canvas{display:block}.motion .ready img{visibility:hidden}
 .motion .steps li{opacity:.36;transition:opacity .35s}
 .motion .steps li.now{opacity:1}
+/* 화면을 가득 채우는 장면은 글을 그림 위에 한 단계씩 얹는다 */
+.wide .pin{grid-template-columns:minmax(0,1fr)}
+.wide .shot>*{width:100%;height:auto}
+.wide .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 4vw}
+.motion .wide .pin{display:block;padding:0}
+.motion .wide .shot{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 80%,transparent)}
+.motion .wide .shot>*{width:100%;height:100%;object-fit:cover}.motion .two .shot>*{object-position:33% 0}
+.motion .wide .pin::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,#000c 70%)}
+.motion .wide .steps{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:8svh;display:grid;grid-template-columns:minmax(0,1fr)}
+.motion .wide .steps li{grid-area:1/1;opacity:0;align-self:end}.motion .wide .steps li.now{opacity:1}
+.wide .steps h3{font-size:clamp(40px,6.4vw,108px)}.wide .steps p{color:#efece5;max-width:32em}
+
+/* 실제 제품 사진, 게임, 화면 */
+.photo{padding:clamp(56px,9vh,96px) var(--pad) 0}.photo img{width:100%}
+.proof{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:end;padding:clamp(56px,9vh,96px) var(--pad) 0}
+.proof img{width:100%;height:auto}.proof figure:first-child img{border-radius:10px}
+.proof figcaption{font-size:16px;line-height:1.6;color:var(--dim);margin-top:14px;max-width:44em}
+.play .shot>*{border-radius:22px;box-shadow:0 0 0 10px #10131b,0 0 0 11px #3b4154,0 40px 80px #0009}
+.motion .play{height:460svh}.play .steps h3 a{text-decoration-thickness:2px;text-underline-offset:.2em}
+.trio{padding-top:clamp(40px,7vh,80px)}.trio img{width:min(100%,1500px);margin:0 auto}
+.duo{padding:clamp(56px,9vh,96px) var(--pad) 0}
+.hint{font-size:clamp(20px,1.9vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.5;margin-bottom:24px}
+.tiny{font-size:15px;color:var(--dim);margin-top:14px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
+.win{background:#11132b;border:1px solid #34385f;border-radius:10px;overflow:hidden}
+.win header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-bottom:1px solid #34385f;font-weight:700;min-height:62px}
+.win header button{font:700 15px/1 Pre,sans-serif;color:#0b0d20;background:var(--me);border:0;border-radius:6px;padding:12px 16px;cursor:pointer}
+.win header button:disabled{visibility:hidden}
+.win li{border-top:1px solid #ffffff0d}.win li:first-child{border:0}
+.win li button{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 14px 6px 8px;border:0;background:none;color:#e8e9f6;font:400 16px/1.4 Pre,sans-serif;text-align:left;cursor:pointer}
+.win li button:hover{background:#ffffff0d}
+.win li i{font-style:normal;color:#7a80ab;text-align:right}
+.win li b{font-size:14px;color:var(--who);white-space:nowrap}
+.win li.held button{background:color-mix(in srgb,var(--who) 20%,transparent);box-shadow:inset 3px 0 var(--who)}
+.win li.wait button{box-shadow:inset 0 0 0 1px var(--me)}
+.win button:focus-visible{outline:3px solid var(--cream);outline-offset:-3px}
 
 .list .in{padding:clamp(80px,14vh,150px) var(--pad) 0}
 .hist .in{padding-bottom:clamp(60px,9vh,100px)}
@@ -151,15 +192,20 @@ h1{position:absolute;inset:0;font-weight:400}
   .cap{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:-34px}
   .flip .name{order:0;text-align:left}.flip .what{margin-left:0}
   .name h2{font-size:clamp(76px,24vw,170px)}
-  .pin{grid-template-columns:minmax(0,1fr);gap:22px}
-  .phone>*{height:min(54svh,520px)}.phone::before{inset:14% 8%}
-  .motion .turn{height:340svh}
+  .who,.keys li{grid-template-columns:minmax(0,1fr);gap:22px}.keys li{gap:0;padding:12px 0 20px}.keys a{font-size:clamp(48px,15vw,96px)}
+  .pin,.wide .steps{grid-template-columns:minmax(0,1fr);gap:22px}
+  .shot>*{height:min(58svh,560px)}.phone .shot::before{inset:14% 0}
+  .side .shot{order:0}.side .shot>*{height:min(52svh,96vw)}
+  .motion .film{height:340svh}.motion .two{height:260svh}
+  .proof{grid-template-columns:minmax(0,1fr)}.motion .play{height:420svh}
+  .trio{overflow:hidden}.trio img{width:150%;max-width:none;margin-left:-25%}
+  .wins{grid-template-columns:minmax(0,1fr)}
   .motion .pin{align-content:start;padding-top:74px}
+  .motion .two .shot{bottom:auto}.motion .two .shot>*{height:66svh;object-position:33% 0}
   .motion .steps li{grid-area:1/1;opacity:0}
   .list li{grid-template-columns:minmax(0,1fr)}
   .did{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:44px}.did li{grid-template-columns:minmax(0,1fr)}.did h3{padding:0}
   .hist li{grid-template-columns:5.2em minmax(0,1fr)}
-  .nums{gap:12px;grid-template-columns:1.45fr 1.1fr 1fr}.nums dd{font-size:min(44px,11vw)}.nums dt{font-size:14px}
   .facts{gap:14px 16px}.facts dd{font-size:16px}
   .dusk{height:100svh}.dusk .sky{width:calc(132svh*1.7778);bottom:-32svh;translate:-73% 0}
   .call{right:var(--pad);top:88px}.call h2{font-size:min(34px,8.2vw)}.mail{margin-top:22px;gap:4px 18px}.mail .btn.solid{padding:12px 18px}
