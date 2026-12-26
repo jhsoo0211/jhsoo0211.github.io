@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/day-fg.webp?v=11" as="image">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>{const c=document.documentElement.classList,q=matchMedia("(prefers-reduced-motion: reduce)").matches;let on="";try{on=localStorage.motion}catch{}if(q)c.add("calm");if(!q||on==="on")c.add("motion")}</script>
 </head>
 <body>
@@ -72,8 +72,27 @@
   </div></div>
   <section class="didim-evidence" aria-labelledby="battery-title">
     <figure>
+      <!-- A local display filter: retain the brochure's status colours while
+           darkening its neutral paper and reversing the dark lettering. -->
+      <svg class="battery-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="battery-night" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="grey"/>
+            <feBlend in="SourceGraphic" in2="grey" mode="difference" result="chroma"/>
+            <feColorMatrix in="chroma" type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 3.2 3.2 0 -.7" result="colour-mask"/>
+            <feColorMatrix in="SourceGraphic" type="matrix"
+              values=".72 0 0 0 .28  0 .72 0 0 .28  0 0 .72 0 .28  0 0 0 1 0" result="bright-colour"/>
+            <feColorMatrix in="grey" type="matrix"
+              values="-1.13 0 0 0 1.08  0 -1.13 0 0 1.08  0 0 -1.13 0 1.08  0 0 0 1 0" result="dark-paper"/>
+            <feComposite in="bright-colour" in2="colour-mask" operator="in" result="colour"/>
+            <feComposite in="dark-paper" in2="colour-mask" operator="out" result="paper"/>
+            <feComposite in="colour" in2="paper" operator="arithmetic" k2="1" k3="1"/>
+          </filter>
+        </defs>
+      </svg>
       <img src="img/djbank-transaction-battery.jpg" width="800" height="920" alt="디딤팀이 제작한 거래배터리 소개 자료의 표지. 초록·주황·빨강과 별도 회색 상태를 배터리 모양으로 표현했다." loading="lazy">
-      <figcaption>디딤팀 최종 소개 자료 · 표지 일부</figcaption>
+      <figcaption>디딤팀 최종 소개 자료 · 표지 일부 (어두운 배경에 맞춰 표시)</figcaption>
     </figure>
     <div class="battery-story">
       <h3 id="battery-title">거래처를 기록하는 ERP에서<br>활용하는 ERP로.</h3>

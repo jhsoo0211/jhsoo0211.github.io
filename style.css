@@ -89,8 +89,10 @@ html:has(dialog[open]){overflow:hidden}
 .links a{padding:9px 0}
 /* The brochure is real project evidence, not another moving illustration. */
 .didim-evidence{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,7vw,108px);align-items:center;max-width:1320px;margin-inline:auto;padding:clamp(56px,10svh,110px) var(--pad) 0}
-.didim-evidence figure{min-width:0;margin:0}
-.didim-evidence img{display:block;width:100%;max-width:450px;height:auto;border-radius:8px}
+.didim-evidence figure{position:relative;min-width:0;margin:0}
+.battery-filter{position:absolute;overflow:hidden;pointer-events:none}
+.didim-evidence img{display:block;width:100%;max-width:450px;height:auto;filter:url(#battery-night);mix-blend-mode:screen}
+@media print,(forced-colors:active){.didim-evidence img{filter:none;mix-blend-mode:normal}}
 .didim-evidence figcaption{font-size:15px;color:var(--dim);margin-top:12px}
 .battery-story{min-width:0;max-width:37em}
 .battery-story h3{font-size:clamp(28px,3.45vw,52px);font-weight:900;letter-spacing:-.045em;line-height:1.22;text-wrap:balance}
