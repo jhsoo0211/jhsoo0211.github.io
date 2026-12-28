@@ -1,0 +1,78 @@
+/* Public portfolio wrapper only; visual design of the original PoC stays in original-css.css. */
+html,body{width:100%;height:100%;margin:0;overflow:auto;background:#f7f8fb}
+body{min-width:0}
+#public-notice{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#172a47;color:#fff;padding:12px 18px;font-size:12px;line-height:1.3}
+#public-notice span{color:#d6e4f7;font-size:11px}
+#public-root{min-width:0;position:relative}
+#public-root #content{height:auto!important;min-height:0!important;overflow:visible!important;position:relative;width:100%;padding:0}
+#public-root .djbt{min-width:0;max-width:none}
+#public-root .bt19cv{height:620px;min-height:460px}
+#public-root .bt19cv canvas{width:100%!important;height:100%!important;display:block;touch-action:none;cursor:grab}
+#public-root .bt19cv canvas:active{cursor:grabbing}
+#public-dialog .seed-dialog__positioner{z-index:1001}
+#public-dialog .seed-dialog__content{overflow:auto;max-height:calc(100dvh - 40px)!important}
+#public-status{position:fixed;bottom:12px;right:12px;z-index:2000;font-size:12px;color:#1d3760;background:white;border:1px solid #dbe4f0;border-radius:8px;padding:7px 11px;display:none}
+#public-status:not(:empty){display:block}
+[data-action]{cursor:pointer}
+button:disabled,[aria-disabled=true]{cursor:default}
+@media(max-width:650px){
+ #public-notice{padding:10px 12px;gap:7px;font-size:11px}
+ #public-root #content{overflow-x:auto!important}
+ #public-root .djbt{min-width:900px}
+ #public-root .bt19cv{height:480px}
+ #public-dialog .seed-dialog__content{max-width:calc(100vw - 16px)!important;width:calc(100vw - 16px)!important;margin:0 auto}
+ #public-dialog .seed-dialog__body{overflow:auto;min-width:0}
+ #public-dialog .seed-dialog__header{padding:12px!important}
+}
+/* The source uses entry animations tied to its application router; snapshots are already rendered. */
+#public-root *,#public-dialog *{animation:none!important;transition:none!important}
+#public-root #content.ani,#public-root .page,#public-dialog .seed-dialog__content,#public-dialog .seed-dialog__backdrop{opacity:1!important;transform:none!important}
+#public-dialog .seed-dialog__backdrop{opacity:.48!important}
+#public-dialog .seed-dialog__content{background:#fff!important}
+@media(max-width:650px){
+ #public-root .djbt{min-width:0!important;width:100%!important;padding-left:10px!important;padding-right:10px!important}
+ #public-root .v26hd{padding:12px 10px!important}
+ #public-root .v26hd .hl{width:100%;min-width:0;flex-wrap:wrap!important}
+ #public-root .v26pl{flex-wrap:wrap!important}
+ #public-root .v26vt{overflow-x:auto!important;max-width:100%!important;position:relative!important}
+ #public-root .v26vt .seed-tabs__list{width:max-content!important;min-width:max-content}
+ #public-root .v26sec{flex-wrap:wrap!important;gap:8px!important;max-width:100%!important}
+ #public-root .bt19body,#public-root .bt22lw,#public-root .btvizw{min-width:0!important;width:100%!important}
+ #public-root .bt19cards{display:flex!important;flex-direction:column!important;gap:10px!important}
+ #public-root .bt19cards>*{width:100%!important;min-width:0!important}
+ #public-root .bt19cards .btcard{overflow:auto!important}
+ #public-root .bt19g{display:flex!important;flex-direction:column!important;min-width:0!important}
+ #public-root .bt19cv{width:100%!important;min-width:0!important;height:400px!important;min-height:400px!important;overflow:hidden}
+ #public-root .bt19cv canvas{width:100%!important;height:100%!important}
+ #public-root .bt22lw .btGrid{overflow-x:auto!important}
+ #public-root .bt22lw table{min-width:850px}
+ #public-dialog .seed-dialog__content{max-width:calc(100vw - 12px)!important;width:calc(100vw - 12px)!important}
+ #public-dialog .seed-dialog__content > *{min-width:0!important}
+ #public-dialog .seed-dialog__body{overflow-x:auto!important}
+}
+@media(max-width:650px){
+ #public-root .v26hd{margin:0!important;padding:14px 12px!important;left:auto!important;right:auto!important;width:100%!important}
+ #public-root .v26fav{display:flex!important;align-items:flex-start!important;flex-direction:column!important;gap:8px!important;height:auto!important;min-height:0!important;position:relative!important;overflow:visible!important;padding:6px 0!important}
+ #public-root .v26fav .nm{display:flex!important;flex-wrap:wrap!important;gap:6px!important;position:static!important;width:100%!important;overflow:visible!important}
+ #public-root .v26fav .nm button{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;position:static!important;flex:none!important;min-height:32px!important;padding:4px 6px!important;border:1px solid #e1e7f0!important;border-radius:6px!important}
+ #public-root .v26fav .all{display:none!important}
+ #public-root .v26fav .st{position:static!important}
+ #public-root .v26fav h3{margin:0!important}
+ #public-root .bt19body{padding-left:0!important;padding-right:0!important}
+ #public-root .bt19g .bt19legend{min-width:0!important;max-width:100%!important}
+}
+@media(max-width:650px){
+ #public-dialog .bt22if{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:12px!important}
+ #public-dialog .bt22if dd{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ #public-dialog .bt22tm2{display:flex!important;flex-wrap:wrap!important;gap:5px!important;position:static!important}
+ #public-dialog .bt22tm2>*{position:static!important;max-width:100%!important;flex-wrap:wrap!important}
+ #public-dialog .bt21box{display:flex!important;flex-direction:column!important;gap:10px!important;height:auto!important;min-height:0!important;padding:10px!important;max-width:100%!important}
+ #public-dialog .bt21box>*{width:100%!important;min-width:0!important;position:static!important;height:auto!important;min-height:0!important;transform:none!important}
+ #public-dialog .bt21pb{padding:8px!important}
+ #public-dialog .bt21dt{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+ #public-dialog .bt21dt .seed-tabs__list{max-width:100%!important;flex-wrap:wrap!important}
+ #public-dialog .bt21tr .hd{display:flex!important;flex-wrap:wrap!important;position:static!important}
+ #public-dialog .bt21tr .hd>*{position:static!important;max-width:100%!important}
+ #public-dialog .bt21tr .seed-segmented-control__root{overflow-x:auto!important;width:100%!important;display:flex!important}
+ #public-dialog .bt21tr svg{min-width:300px;max-width:100%!important}
+}
