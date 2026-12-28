@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MarkLens | 정현수 프로젝트</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css?v=16">
+<link rel="stylesheet" href="../projects.css?v=1">
+</head>
+<body class="case-page">
+
+<header class="case-nav"><a class="case-logo" href="../index.html">Hyunsu</a><a href="../index.html#project-archive">← 프로젝트 목록</a>
+</header>
+<main class="case-main">
+<article>
+<div class="case-hero"><a class="case-back" href="../index.html#project-archive">← 모든 프로젝트</a><p class="case-kicker">PROJECT 05 / 데이터 · 검색 · 졸업 프로젝트</p><h1>MarkLens</h1><p class="case-summary">이미지, 이름, 상품 정보를 바탕으로 유사 등록상표를 탐색하는 도구.</p><dl class="case-facts"><div><dt>기간</dt><dd>2026.03–</dd></div><div><dt>역할</dt><dd>데이터 · 백엔드</dd></div><div><dt>핵심 결과</dt><dd>1,100건 · 검색 API</dd></div></dl></div>
+<section class="case-section">
+<h2><span>01</span> 출발점</h2><p>비슷한 로고를 찾는 것만으로는 상표 선택에 필요한 정보를 충분히 설명하기 어렵습니다. 졸업 프로젝트에서 이미지 유사도 검색과 출원 정보를 연결하고, 이미지 외 신호를 함께 검토하는 방향을 논의했습니다.</p>
+</section>
+<section class="case-section">
+<h2><span>02</span> 제가 한 일과 판단</h2>
+<ol class="case-actions"><li>공보에서 등록상표 이미지를 추출해 출원번호 및 등록 상태와 연결했습니다. 1,100건을 정리했습니다.</li><li>OpenCLIP 이미지 벡터와 FAISS 검색을 사용하며 FastAPI로 후보 검색 API를 구현했습니다. 이미지 파일의 형식·용량·크기를 검사하도록 했습니다.</li></ol>
+</section>
+<section class="case-section">
+<h2><span>03</span> 결과와 배운 점</h2><p>후보 상표의 원본 이미지와 출원 정보를 함께 탐색할 수 있도록 구성했습니다. 유사도 점수는 법적 등록 가능성을 확정하는 판정이 아닙니다.</p>
+</section>
+<section class="case-section">
+<h2><span>04</span> 관련 링크 및 시연</h2>
+<ul class="case-links"><li><a class="" href="https://github.com/davinida/marklens">GitHub</a><span aria-hidden="true">↗</span></li></ul>
+</section>
+<div class="case-return"><a class="btn" href="../index.html#project-archive">← 프로젝트 목록으로 돌아가기</a></div>
+</article>
+</main>
+</body>
+</html>

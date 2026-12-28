@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공유 편집기 | 정현수 프로젝트</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../style.css?v=16">
+<link rel="stylesheet" href="../projects.css?v=1">
+</head>
+<body class="case-page">
+
+<header class="case-nav"><a class="case-logo" href="../index.html">Hyunsu</a><a href="../index.html#project-archive">← 프로젝트 목록</a>
+</header>
+<main class="case-main">
+<article>
+<div class="case-hero"><a class="case-back" href="../index.html#project-archive">← 모든 프로젝트</a><p class="case-kicker">PROJECT 07 / 분산 시스템 · 백엔드</p><h1>공유 편집기</h1><p class="case-summary">여러 사용자가 한 문서를 편집하면서 같은 줄의 동시 수정을 제어하는 편집기.</p><dl class="case-facts"><div><dt>기간</dt><dd>2026.05–06</dd></div><div><dt>역할</dt><dd>Spring 백엔드 · 동시성 제어</dd></div><div><dt>핵심 결과</dt><dd>2인 · 한 줄 단위 잠금</dd></div></dl></div>
+<section class="case-section">
+<h2><span>01</span> 출발점</h2><p>분산 시스템 수업에서 동시에 같은 줄을 바꾸려는 요청의 순서를 어떻게 합의할지 구현했습니다.</p>
+</section>
+<section class="case-section">
+<h2><span>02</span> 제가 한 일과 판단</h2>
+<ol class="case-actions"><li>Ricart–Agrawala 알고리즘과 Lamport 시계를 활용해 요청 순서를 정하고, 잠금을 가진 사용자가 끝낼 때까지 다른 요청을 기다리게 했습니다.</li><li>늦게 접속한 사용자의 문서·잠금 상태를 맞추고, 연결이 끊기면 잠금을 해제하도록 했습니다. Spring·JPA 문서 API와 STOMP 통신을 구현했습니다.</li></ol>
+</section>
+<section class="case-section">
+<h2><span>03</span> 결과와 배운 점</h2><p>두 사용자가 같은 줄을 선택하는 상황을 시연했습니다. 프로젝트의 핵심은 실시간 통신 자체보다 분산 환경의 충돌 조정이었습니다.</p>
+</section>
+<section class="case-section">
+<h2><span>04</span> 관련 링크 및 시연</h2>
+<ul class="case-links"><li><a class="" href="../index.html#editor">잠금 규칙 데모</a><span aria-hidden="true">↗</span></li><li><a class="" href="https://www.youtube.com/watch?v=PhkaZxYRnHw">시연 영상</a><span aria-hidden="true">↗</span></li><li><a class="" href="https://github.com/jhsoo0211/distributed-systems-team7">GitHub</a><span aria-hidden="true">↗</span></li></ul>
+</section>
+<div class="case-return"><a class="btn" href="../index.html#project-archive">← 프로젝트 목록으로 돌아가기</a></div>
+</article>
+</main>
+</body>
+</html>
