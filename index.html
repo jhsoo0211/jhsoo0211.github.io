@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/day-fg.webp?v=11" as="image">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script>{const c=document.documentElement.classList,q=matchMedia("(prefers-reduced-motion: reduce)").matches;let on="";try{on=localStorage.motion}catch{}if(q)c.add("calm");if(!q||on==="on")c.add("motion")}</script>
 </head>
 <body>
@@ -53,8 +53,7 @@
   </div>
 </section>
 
-<section id="didim" class="peak">
-  <div class="art"><div class="panel"><img src="img/didim-panel.webp?v=11" alt=""></div><img class="cut" src="img/didim-cut.webp?v=11" width="2000" height="1200" alt="밤에 불이 켜지는 작은 모퉁이 가게."><img class="cut glow" src="img/didim-lit.webp?v=11" width="2000" height="1200" alt=""></div>
+<section id="didim" class="peak didim-project">
   <div class="cap">
     <div class="name"><h2>Didim</h2><p class="what">DJ Bank · 거래배터리. 수많은 거래처 가운데 먼저 챙길 곳을 찾아 주는 기업뱅킹 기능의 시제품입니다.</p></div>
     <div class="txt"><p>제주은행(신한금융그룹)과 더존비즈온이 함께한 미래내일 일경험 프로젝트에서 디딤 팀의 팀장으로 기능·데이터 기획, HTML 웹 시제품과 최종 발표를 맡았습니다.</p>
@@ -62,60 +61,30 @@
       <p class="links"><a href="https://www.etnews.com/20261222000345">전자신문 기사</a><a href="https://www.taxtimes.co.kr/news/article.html?no=278374">한국세정신문 기사</a></p>
     </div>
   </div>
-  <section class="actual-evidence" aria-labelledby="didim-poc-title">
-    <header class="evidence-head"><div><p class="evidence-kicker">DJ BANK · 2026.12.20 최종 시연본</p><h3 id="didim-poc-title">실제로 만든 거래배터리</h3></div><p>거래 이력을 바탕으로 먼저 확인할 거래처를 고르고, 상태가 달라진 이유를 찾아보는 웹 PoC입니다. 최종 발표본의 화면을 누르면 크게 볼 수 있습니다.</p></header>
-    <div class="evidence-grid didim-grid">
-      <figure class="evidence-item evidence-wide">
-        <a href="img/evidence/didim-dashboard.webp" target="_blank" rel="noopener" aria-label="01 · 거래배터리 대시보드 화면 크게 보기"><img src="img/evidence/didim-dashboard.webp" width="1825" height="1040" alt="우호·보통·주의 분포, 3개월 상태 변화, 채권·채무와 지급 우선순위를 한 화면에 표시합니다." loading="lazy" decoding="async"></a>
-        <figcaption><strong>01 · 거래배터리 대시보드</strong><span>우호·보통·주의 분포, 3개월 상태 변화, 채권·채무와 지급 우선순위를 한 화면에 표시합니다.</span></figcaption>
-      </figure>
-      <figure class="evidence-item evidence-entry">
-        <a href="img/evidence/didim-entry.webp" target="_blank" rel="noopener" aria-label="02 · 서비스 진입 화면 크게 보기"><img src="img/evidence/didim-entry.webp" width="1815" height="690" alt="DJ Bank 홈의 거래배터리 요약과 거래처 관리 메뉴입니다." loading="lazy" decoding="async"></a>
-        <figcaption><strong>02 · 서비스 진입</strong><span>DJ Bank 홈의 거래배터리 요약과 거래처 관리 메뉴입니다.</span></figcaption>
-      </figure>
-      <figure class="evidence-item evidence-detail">
-        <a href="img/evidence/didim-detail.webp" target="_blank" rel="noopener" aria-label="03 · 판단 근거와 추이 화면 크게 보기"><img src="img/evidence/didim-detail.webp" width="1301" height="785" alt="개별 거래처의 회수일수, 거래 규모·빈도와 배터리 변동을 확인합니다." loading="lazy" decoding="async"></a>
-        <figcaption><strong>03 · 판단 근거와 추이</strong><span>개별 거래처의 회수일수, 거래 규모·빈도와 배터리 변동을 확인합니다.</span></figcaption>
-      </figure>
-      <figure class="evidence-item evidence-alert">
-        <a href="img/evidence/didim-alert.webp" target="_blank" rel="noopener" aria-label="04 · 상태 변화 알림 화면 크게 보기"><img src="img/evidence/didim-alert.webp" width="759" height="1047" alt="주의로 전환되거나 폐업한 거래처를 알려 주는 시연 화면입니다." loading="lazy" decoding="async"></a>
-        <figcaption><strong>04 · 상태 변화 알림</strong><span>주의로 전환되거나 폐업한 거래처를 알려 주는 시연 화면입니다.</span></figcaption>
-      </figure>
+  <section class="actual-evidence didim-live" aria-labelledby="didim-poc-title">
+    <header class="evidence-head"><div><p class="evidence-kicker">DJ BANK · INTERACTIVE PROTOTYPE</p><h3 id="didim-poc-title">거래처를 판단하는 순간</h3></div><p>회계 담당자가 월초 거래처를 점검하는 상황입니다. 실제 최종 PoC의 3칸 배터리·주의 기준·판단 근거 조회 흐름을 간단히 체험해 보세요.</p></header>
+    <div id="didim-demo" class="dj-demo">
+      <div class="dj-top"><span class="dj-brand">DJ Bank <strong>거래배터리</strong></span><span class="dj-demo-label">PoC 체험 · 예시 데이터</span></div>
+      <div class="dj-intro"><div><p class="dj-kicker">MY WIDGET</p><h4>거래처 우호·주의 관리</h4><p>거래처 상태를 고르고, 매출처별 판단 근거를 확인하세요.</p></div>
+      <label class="dj-threshold">주의 기준 <select id="dj-days"><option value="45">45일</option><option value="60" selected>60일</option><option value="90">90일</option></select></label></div>
+      <div class="dj-summary" id="dj-summary" aria-label="거래처 상태 분류"></div>
+      <div class="dj-workspace">
+        <div class="dj-list"><div class="dj-list-title"><h4>거래처 목록</h4><button class="dj-link" id="dj-alert-toggle" type="button" aria-expanded="false" aria-controls="dj-alerts">상태 변화 알림 <span id="dj-alert-count">0</span></button></div>
+          <p class="dj-hint">상태 카드를 눌러 필터링하거나 거래처를 눌러 상세 근거를 확인하세요.</p>
+          <div class="dj-table-scroll"><table class="dj-table"><thead><tr><th>거래처</th><th>배터리</th><th>회수 일수</th><th>미수금</th></tr></thead><tbody id="dj-rows"></tbody></table></div>
+          <section id="dj-alerts" class="dj-alerts" hidden><h4>상태 변화 알림</h4><div id="dj-alert-rows"></div></section>
+        </div>
+        <div id="dj-detail" class="dj-detail" aria-live="polite"></div>
+      </div>
+      <p class="dj-foot">매출처 예시 · 2026.12.20 최종 PoC의 배터리·주의 분류·알림 동작을 축소한 체험입니다. 입력값은 합성 데이터이며 결제·연동은 실행하지 않습니다.</p>
     </div>
-    <p class="evidence-note">2026.12.20 최종 발표본의 웹 PoC 캡처 · 예시 업체와 금액은 시연용 합성 데이터입니다.</p>
-  </section>
-  <div class="film still wide" data-cut=".3,.66"><div class="pin">
-    <div class="shot"><img src="img/st/d1.webp?v=11" width="1672" height="941" alt="밤의 오래된 상가 골목. 가게마다 불이 켜져 있다." loading="lazy" data-o="0:1" data-z="0:1,.42:1.12,.74:3.1"><img src="img/st/d2.webp?v=11" width="1672" height="941" alt="불이 하나씩 꺼지고 가운데 모퉁이 가게만 남는다." loading="lazy" data-o="0:0,.24:0,.42:1" data-z="0:1,.42:1.12,.74:3.1"><img src="img/st/d3.webp?v=11" width="1672" height="941" alt="디딤 간판을 단 작은 가게에만 불이 켜져 있다." loading="lazy" data-o="0:0,.6:0,.72:1" data-z=".58:1.35,1:1.02"></div>
-    <ol class="steps">
-      <li><h3>듣습니다</h3><p>회계·자금 담당자를 인터뷰했습니다. 대금 회수가 늦어진 거래처를 확인하고, 새 주문의 결제 조건을 판단하는 데 필요한 정보가 흩어져 있었습니다.</p></li>
-      <li><h3>좁힙니다</h3><p>중개 서비스에는 라이선스·비용 제약이 있었습니다. 당근마켓의 매너온도에서 착안해 ERP 거래처 관리로 방향을 바꿨습니다.</p></li>
-      <li><h3>보여 줍니다</h3><p>가상 거래처를 넣어 직접 눌러 볼 수 있는 웹 시제품을 만들고, 실무자에게 다시 보여 주었습니다.</p></li>
-    </ol>
-  </div></div>
-  <section class="didim-evidence" aria-labelledby="battery-title">
-    <figure>
-      <!-- A local display filter: retain the brochure's status colours while
-           darkening its neutral paper and reversing the dark lettering. -->
-      <svg class="battery-filter" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="battery-night" color-interpolation-filters="sRGB">
-            <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="grey"/>
-            <feBlend in="SourceGraphic" in2="grey" mode="difference" result="chroma"/>
-            <feColorMatrix in="chroma" type="matrix"
-              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 3.2 3.2 0 -.7" result="colour-mask"/>
-            <feColorMatrix in="SourceGraphic" type="matrix"
-              values=".72 0 0 0 .28  0 .72 0 0 .28  0 0 .72 0 .28  0 0 0 1 0" result="bright-colour"/>
-            <feColorMatrix in="grey" type="matrix"
-              values="-1.13 0 0 0 1.08  0 -1.13 0 0 1.08  0 0 -1.13 0 1.08  0 0 0 1 0" result="dark-paper"/>
-            <feComposite in="bright-colour" in2="colour-mask" operator="in" result="colour"/>
-            <feComposite in="dark-paper" in2="colour-mask" operator="out" result="paper"/>
-            <feComposite in="colour" in2="paper" operator="arithmetic" k2="1" k3="1"/>
-          </filter>
-        </defs>
-      </svg>
-      <img src="img/djbank-transaction-battery.jpg" width="800" height="920" alt="디딤팀이 제작한 거래배터리 소개 자료의 표지. 초록·주황·빨강과 별도 회색 상태를 배터리 모양으로 표현했다." loading="lazy">
-      <figcaption>디딤팀 최종 소개 자료 · 거래배터리</figcaption>
-    </figure>
+    <noscript><p>JavaScript를 켜면 체험할 수 있습니다.</p></noscript>
+    <details class="didim-original"><summary>실제 최종 PoC 화면 보기</summary>
+      <figure class="evidence-item"><a href="img/evidence/didim-dashboard.webp" target="_blank" rel="noopener"><img src="img/evidence/didim-dashboard.webp" width="1825" height="1040" alt="실제 최종 발표본의 거래배터리 대시보드" loading="lazy" decoding="async"></a><figcaption>12월 20일 최종 발표본 · 거래처 분포, 상태 변화, 채권·채무와 지급 우선순위.</figcaption></figure>
+      <figure class="evidence-item"><a href="img/evidence/didim-detail.webp" target="_blank" rel="noopener"><img src="img/evidence/didim-detail.webp" width="1301" height="785" alt="거래처 판단 근거 및 배터리 추이" loading="lazy" decoding="async"></a><figcaption>개별 거래처의 판단 근거 및 배터리 변화.</figcaption></figure>
+    </details>
+    </section>
+  <section class="didim-story-plain" aria-labelledby="battery-title">
     <div class="battery-story">
       <h3 id="battery-title">거래처를 기록하는 ERP에서<br>활용하는 ERP로.</h3>
       <p>처음에는 기업 간 거래처를 연결하는 중개 서비스를 고민했습니다. 하지만 라이선스와 비용 등 사업화의 제약을 살피면서, 외부 거래처를 새로 소개하는 것보다 기업이 이미 보유한 거래 이력을 활용하는 쪽으로 방향을 바꿨습니다.</p>
@@ -123,9 +92,6 @@
       <p class="battery-limit">거래배터리는 기업 신용평가가 아니라, 담당자가 자사 거래 이력으로 관리 우선순위를 판단하도록 돕는 서비스 기획입니다.</p>
     </div>
   </section>
-  <div class="proof didim-press">
-    <figure><img src="img/press.webp?v=11" width="700" height="258" alt="2026년 12월 21일 더존을지타워에서 열린 성과공유회 단체 사진." loading="lazy"><figcaption>12월 21일 성과공유회. 사진 출처 <a href="https://www.etnews.com/20261222000345">전자신문</a></figcaption></figure>
-  </div>
   <div class="did"><h3>제가 한 일</h3>
     <ul>
       <li><h4>웹 시제품</h4><p>데이터를 어떤 기준으로 분류할지 정의하고, 거래처 선별부터 상태 변경 알림과 판단 근거 확인까지 이어지는 시제품을 만들었습니다.</p></li>
@@ -146,8 +112,8 @@
     <div class="evidence-head"><div><p class="evidence-kicker">WADIZ · 최종 공개 결과</p><h3 id="myco-result-title">실제 후원으로 확인한 제품</h3></div><p>2026년 10월 7일 성공 종료. 팀의 와디즈 공개 캠페인에서 모금액과 참여 인원을 확인할 수 있습니다.</p></div>
     <div class="evidence-grid">
       <figure class="evidence-item evidence-wide">
-        <a href="img/evidence/mycokit-wadiz.webp" target="_blank" rel="noopener" aria-label="공개 캠페인 최종 결과 화면 크게 보기"><img src="img/evidence/mycokit-wadiz.webp" width="749" height="504" alt="845,900원 · 목표 대비 169% · 후원 87명. 모금액이며 순이익이 아닙니다." loading="lazy" decoding="async"></a>
-        <figcaption><strong>공개 캠페인 최종 결과</strong><span>845,900원 · 목표 대비 169% · 후원 87명. 모금액이며 순이익이 아닙니다.</span></figcaption>
+        <a href="img/evidence/mycokit-wadiz-20261228.webp" target="_blank" rel="noopener" aria-label="와디즈 대표 제품 이미지와 최종 결과 화면 크게 보기"><img src="img/evidence/mycokit-wadiz-20261228.webp" width="1742" height="570" alt="845,900원 · 목표 대비 169% · 후원 87명. 모금액이며 순이익이 아닙니다." loading="lazy" decoding="async"></a>
+        <figcaption><strong>와디즈 대표 제품 이미지와 최종 결과</strong><span>845,900원 · 목표 대비 169% · 후원 87명. 모금액이며 순이익이 아닙니다.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -159,7 +125,6 @@
       <li><h3>꺼냅니다</h3><p>복잡한 모양은 잘 굳지 않았습니다. 그래서 마스코트를 단순하게 다듬고 몰드를 3D 프린터로 뽑았습니다.</p></li>
     </ol>
   </div></div>
-  <figure class="photo"><img src="img/kit.webp?v=11" width="1600" height="893" alt="MyCo-Kit 실제 제품 사진. 상자와 워크북, 배지, 몰드, 완성한 블록이 놓여 있다." loading="lazy"></figure>
   <div class="did"><h3>제가 한 일</h3>
     <ul>
       <li><h4>방향 바꾸기</h4><p>균사체라는 소재를 처음 제안했습니다. 흡음재로 만들려다 건설 현장소장을 인터뷰하고 시공과 시험, 가격 부담이 크다는 것을 알았습니다. 그래서 키우는 과정 자체를 체험으로 만드는 교육 키트로 바꾸자고 했고, 팀이 받아들였습니다.</p></li>
@@ -371,5 +336,6 @@
 </section>
 </main>
 <script src="main.js?v=11"></script>
+<script src="didim-portfolio.js?v=1"></script>
 </body>
 </html>
