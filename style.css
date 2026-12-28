@@ -366,3 +366,6 @@ html.calm:not(.motion){scroll-behavior:auto}.calm:not(.motion) .bar{transition:n
 }
 .dj-back{display:none}
 @media(max-width:800px){.dj-detail,.dj-list{scroll-margin-top:72px}.dj-back{display:block;margin-top:12px;background:#edf5ff;color:#005bff!important;border:1px solid #b9cee9;border-radius:7px;padding:9px 12px;font-weight:700!important;width:100%}}
+
+/* Actual final PoC, inline and sandboxed. */
+.didim-original-inline{width:100%;border:1px solid #d9e2ee;border-radius:12px;overflow:hidden;background:#f5f7fb}.didim-original-inline iframe{display:block;width:100%;height:min(82vh,840px);min-height:620px;border:0}.didim-poc-caption{font-size:.84rem;line-height:1.7;color:var(--muted,#64748b);margin:12px 0 0}@media(max-width:650px){.didim-original-inline iframe{height:720px;min-height:540px}.didim-original-inline{border-radius:8px}}
