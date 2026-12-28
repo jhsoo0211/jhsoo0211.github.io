@@ -76,3 +76,14 @@ button:disabled,[aria-disabled=true]{cursor:default}
  #public-dialog .bt21tr .seed-segmented-control__root{overflow-x:auto!important;width:100%!important;display:flex!important}
  #public-dialog .bt21tr svg{min-width:300px;max-width:100%!important}
 }
+.demo-body{display:grid;gap:14px;line-height:1.6}.demo-body label{display:grid;gap:6px;font-size:13px;font-weight:600}.demo-body select,.demo-body input:not([type=checkbox]),.demo-body textarea{width:100%;border:1px solid #d2dcea;border-radius:8px;padding:10px;color:#182c49;background:#fff}.demo-body .demo-check{display:flex;align-items:center;gap:9px}.demo-btn{padding:9px 16px;border:1px solid #b9cae0;border-radius:7px;color:#164c9e;background:#fff}.demo-btn.primary{background:#005cff;color:#fff;border-color:#005cff}.demo-footer{display:flex!important;justify-content:flex-end;gap:8px}.demo-x{float:right;font-size:24px;line-height:1;background:none}.demo-steps{padding:12px;border-radius:8px;background:#edf4ff;color:#1c4f9f}.demo-success{padding:12px;background:#e8f8ef;color:#176739;border-radius:8px}.demo-adjusted{color:#005cff}.public-demo-sub{z-index:1300!important}
+#public-dialog #btDlg2{z-index:1200!important}#public-dialog .bt25da{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+@media(max-width:650px){#public-dialog .bt25da{margin-top:10px!important}#public-dialog .bt25da button{min-height:32px!important}}
+@media(max-width:650px){
+ #public-dialog .bt23hd{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding-right:38px!important}
+ #public-dialog .bt23hd .seed-dialog__title{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;position:static!important;width:100%!important;font-size:17px!important}
+ #public-dialog .bt23hd .bt22ieb{position:static!important;flex:none!important;min-height:34px!important;margin:0!important;padding:6px 10px!important;border:1px solid #dce5ef!important;border-radius:6px!important}
+ #public-dialog .bt23hd .bt21fv{position:static!important;flex:none!important;min-width:32px!important;min-height:34px!important}
+ #public-dialog .bt23hd>.bt22ieb{order:3!important}
+ #public-dialog .bt23hd .seed-dialog__closeButton{position:absolute!important;right:10px!important;top:10px!important}
+}
