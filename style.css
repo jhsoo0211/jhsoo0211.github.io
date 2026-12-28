@@ -294,3 +294,11 @@ html.calm:not(.motion){scroll-behavior:auto}.calm:not(.motion) .bar{transition:n
   .evidence-alert{max-width:420px}
   .motion .didim-press{padding-inline:var(--pad)}.motion .didim-press img{height:auto;object-fit:contain;border-radius:10px!important}.motion .didim-press figcaption{padding:0}
 }
+
+/* Awards, recognitions and activities remain distinct; readable timeline on all widths. */
+.hist .honor-group{margin-top:clamp(30px,5vw,68px);padding-top:24px;border-top:1px solid #ffffff38}
+.hist .honor-group h3{font-size:clamp(17px,2vw,25px);color:var(--dim);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.hist .honor-group li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px clamp(16px,4vw,60px);align-items:baseline;padding:18px 0;border-bottom:1px solid #ffffff1a}
+.hist .honor-group li b{font-size:clamp(19px,2.4vw,34px);line-height:1.35;letter-spacing:-.035em}
+.hist .honor-group li p{font-size:clamp(14px,1.3vw,17px);line-height:1.65;margin:0}
+@media(max-width:760px){.hist .honor-group li{grid-template-columns:minmax(0,1fr);gap:5px;padding:15px 0}.hist .honor-group li b{font-size:21px}.hist .honor-group li p{font-size:14px}}
