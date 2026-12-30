@@ -57,14 +57,15 @@ button.btn{font:700 15px/1.75 Pre,sans-serif;color:inherit;background:none;curso
 button:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
 .end{display:flex;align-items:center;gap:clamp(8px,1.4vw,22px)}.bar .end{gap:8px}
 html:has(dialog[open]){overflow:hidden}
-#toc{width:100%;height:100%;max-width:none;max-height:none;border:0;color:inherit;background:#000;padding:0 var(--pad) 28px;overflow-y:auto;overscroll-behavior:contain}
-#toc::backdrop{background:#000}
-.motion #toc[open]{animation:show .25s both}
+dialog.full{width:100%;height:100%;max-width:none;max-height:none;border:0;color:inherit;background:#000;padding:0 var(--pad) 28px;overflow-y:auto;overscroll-behavior:contain}
+dialog.full::backdrop{background:#000}
+.motion dialog.full[open]{animation:show .25s both}
 .tophead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0;background:#000}
 .tophead h2{font-size:22px}
 .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;padding-top:clamp(8px,3vh,36px)}
 .go a{display:inline-block;font-weight:900;font-size:clamp(26px,min(4vw,6svh),60px);line-height:1.28;letter-spacing:-.04em;color:var(--cream);text-decoration:none}
 .go a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.go button{font:900 clamp(26px,min(4vw,6svh),60px)/1.28 Pre,sans-serif;letter-spacing:-.04em;color:var(--cream);background:none;border:0;padding:0;cursor:pointer}.go button:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
 .keys{display:grid;gap:clamp(12px,2.2vh,24px);align-content:start}
 .keys a{font-weight:700;font-size:19px;text-decoration:none}.keys a:hover{text-decoration:underline}
 .keys p{color:#cfccc5;font-size:16px;line-height:1.65;max-width:33em}
@@ -142,6 +143,29 @@ html:not(.motion) .phone .shot img:nth-child(1){display:block}html:not(.motion) 
 .motion .still img[data-r]{--e:14%;-webkit-mask-image:radial-gradient(circle at 48% 48%,#000 calc(var(--r,0%)*1.1 - var(--e)),transparent calc(var(--r,0%)*1.1));mask-image:radial-gradient(circle at 48% 48%,#000 calc(var(--r,0%)*1.1 - var(--e)),transparent calc(var(--r,0%)*1.1))}
 .motion .pull{height:230svh}
 
+/* 지나온 길: 한 자리에서 창밖과 책상 위가 시기마다 바뀐다 */
+.life .pin{display:block;padding:0 var(--pad)}
+.life .shot img{width:100%;height:auto}.life .shot img:not(:last-child),.life .year{display:none}
+.life time{display:block;font:400 34px/1 Gothic,sans-serif;color:var(--cream);margin-bottom:10px}
+.life .steps{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding-top:32px}
+.life .steps h3{color:var(--cream)}.life .btn{margin-top:18px}
+.motion .road{height:760svh}
+.motion .life .pin{padding:0;overflow:hidden;background:#000}
+.motion .life .shot{position:absolute;inset:0}
+.motion .life .shot img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;will-change:transform}
+.motion .life .shot img:not(:first-child){visibility:hidden}
+.life .shot img.open{--e:26%;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 calc(var(--r)*1.26 - var(--e)),transparent calc(var(--r)*1.26));mask-image:radial-gradient(ellipse at 50% 38%,#000 calc(var(--r)*1.26 - var(--e)),transparent calc(var(--r)*1.26))}
+.motion .life .pin::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,#000d 58%,#000)}
+.motion .life .pin::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:14%;background:linear-gradient(#000,transparent)}
+.motion .life .year{display:flex;justify-content:center;position:absolute;z-index:1;inset:max(76px,11svh) 0 auto;font:400 min(25svh,17vw)/1 Gothic,Impact,sans-serif;color:var(--cream);letter-spacing:.012em;text-align:center}
+.year span{display:block;height:1em;overflow:hidden}.year b{display:block;font-weight:400;transform:translateY(calc(var(--d,0)*-1em));transition:transform .8s cubic-bezier(.2,.8,.2,1)}.year i{font-style:normal}
+.motion .life time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.motion .life .steps{position:absolute;z-index:2;inset:auto var(--pad) 4.5svh;padding:0;display:grid;grid-template-columns:minmax(0,1fr);text-align:center}
+.motion .life .steps li{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.motion .life .steps li.now{opacity:1;visibility:visible;transition-delay:.1s}
+.life .steps h3{font-size:28px;text-wrap:balance}.motion .life .steps h3{font-size:clamp(31px,4.4vw,74px)}
+.life .steps p{color:#efece5;max-width:34em;text-wrap:balance}.motion .life .steps p{margin-inline:auto}
+
 /* 실제 제품 사진, 게임, 화면 */
 .photo{padding:clamp(56px,9vh,96px) var(--pad) 0}.photo img{width:100%}
 .proof{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:end;padding:clamp(56px,9vh,96px) var(--pad) 0}
@@ -168,7 +192,6 @@ html:not(.motion) .phone .shot img:nth-child(1){display:block}html:not(.motion) 
 
 .list{overflow-x:clip}
 .list .in{padding:clamp(80px,14vh,150px) var(--pad) 0}
-.hist .in{padding-bottom:clamp(60px,9vh,100px)}
 .list h2{margin-bottom:.8em}
 .list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 4vw;padding:20px 0;border-top:1px solid #ffffff24}
 .list h3{font-size:21px;line-height:1.5}
@@ -248,6 +271,7 @@ html:not(.motion) .phone .shot img:nth-child(1){display:block}html:not(.motion) 
   .motion .proof{padding-inline:0}.motion .proof figcaption{padding:0 var(--pad)}.motion .proof figure+figure{margin-top:24px}
   .motion .proof img{height:62vw;object-fit:cover;object-position:calc(var(--p,.5)*100%) 50%;border-radius:0!important}
   .motion .list li.lit{transform:translateX(calc((1 - var(--c,1))*64px))}
+  .motion .life .pin{padding-top:0}.motion .life img:nth-child(3){object-position:29% 0}.motion .life img:nth-child(4){object-position:34% 0}.motion .life img:nth-child(5){object-position:46% 0}.motion .life img:nth-child(6){object-position:44% 0}.motion .life .year{font-size:min(29vw,25svh);inset-block-start:max(70px,10svh)}.motion .life .steps{inset-inline:20px;bottom:max(6svh,40px)}.motion .road{height:700svh}
   .phone .shot{height:62svh;margin-inline:calc(var(--pad)*-1)}.motion .phone .pin{padding-top:58px}
   .motion .pull{height:260svh}.motion .pull .shot img{object-position:calc(4% + var(--t,.5)*92%) 50%}
   .motion .steps li{grid-area:1/1;opacity:0}

@@ -22,7 +22,7 @@ const films = $(".film:not(.still)").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=11`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=12`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -79,6 +79,28 @@ function still(H) {
   }
 }
 
+// 지나온 길: 책상은 그대로 두고 창밖과 물건만 다음 시기로 바뀐다. 큰 숫자는 연월에 맞춰 굴러간다
+const life = (() => {
+  const el = document.querySelector(".road"), pics = [...el.querySelectorAll(".shot img")], says = [...el.querySelectorAll(".steps li")], n = pics.length;
+  const year = el.querySelector(".year"), dates = says.map(li => li.querySelector("time").textContent);
+  year.innerHTML = [...dates[0]].map(c => c === "." ? "<i>.</i>" : `<span><b>${[..."0123456789"].join("<br>")}</b></span>`).join("");
+  const cols = [...year.querySelectorAll("b")];
+  let was = -1, eager = false;
+  return H => {
+    const r = el.getBoundingClientRect(); if (r.top > H * 2 || r.bottom < -H) return;
+    if (!eager) { eager = true; pics.forEach(m => m.loading = "eager"); }
+    const p = clamp(-r.top / (r.height - H)) * (n - .45), i = Math.min(n - 1, Math.floor(p)), k = i < n - 1 ? clamp((p - i - .55) / .45) : 0, now = i + (k > .4);
+    pics.forEach((m, j) => {
+      const on = j === i || j === i + 1 && k > 0, a = j === i ? 1 : k;
+      m.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+      m.style.transform = `scale(${(1 + p / n * .22).toFixed(4)})`;
+      if (phone.matches) { m.style.opacity = a.toFixed(3); m.classList.remove("open"); }
+      else { m.style.opacity = 1; m.classList.toggle("open", a < 1); m.style.setProperty("--r", (a * 100).toFixed(1) + "%"); }
+    });
+    if (now !== was) { was = now; says.forEach((e, j) => e.classList.toggle("now", j === now)); [...dates[now].replace(".", "")].forEach((c, j) => cols[j].style.setProperty("--d", c)); }
+  };
+})();
+
 function frame() {
   queued = false;
   const H = innerHeight, y = scrollY;
@@ -100,7 +122,7 @@ function frame() {
     const p = d.top / H;
     duskL[0].style.transform = `translate(${mx * -8}px,${p * -12}vh)`;
   }
-  films.forEach(f => f.tick(H)); still(H);
+  films.forEach(f => f.tick(H)); still(H); life(H);
   if (phone.matches) small(H);
   // 읽고 나서 쓴다
   const A = arts.map(e => e.getBoundingClientRect()), L = lits.map(e => e.parentElement.getBoundingClientRect().top + e.offsetTop - (e.offsetParent === e.parentElement ? 0 : e.parentElement.offsetTop));
@@ -153,10 +175,12 @@ frame();
   draw();
 }
 
-// 목차: 링크를 누르면 닫고 그 자리로 간다. Esc로도 닫힌다.
-const toc = document.getElementById("toc");
-$("[data-toc]").forEach(b => b.addEventListener("click", () => { toc.showModal(); toc.scrollTop = 0; }));
-toc.addEventListener("click", e => { if (e.target.closest("a,[data-close]")) toc.close(); });
+// 목차와 전체 이력: 링크를 누르면 닫고 그 자리로 간다. Esc로도 닫힌다.
+for (const k of ["toc", "cv"]) {
+  const d = document.getElementById(k);
+  $(`[data-${k}]`).forEach(b => b.addEventListener("click", () => { $("dialog[open]").forEach(o => o.close()); d.showModal(); d.scrollTop = 0; }));
+  d.addEventListener("click", e => { if (e.target.closest("a[href^='#'],[data-close]")) d.close(); });
+}
 
 // 기기 설정이 움직임을 줄여 두었으면 여기서만 켜고 끌 수 있다
 {
