@@ -7,8 +7,9 @@
 <title>MarkLens | 정현수 프로젝트</title>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="../style.css?v=16">
-<link rel="stylesheet" href="../projects.css?v=1">
+<link rel="stylesheet" href="../style.css?v=17">
+<link rel="stylesheet" href="../projects.css?v=2">
+<script>{const c=document.documentElement.classList,q=matchMedia("(prefers-reduced-motion: reduce)").matches;let on="";try{on=localStorage.motion}catch{}if(!q||on==="on")c.add("motion")}</script>
 </head>
 <body class="case-page">
 
@@ -16,7 +17,16 @@
 </header>
 <main class="case-main">
 <article>
-<div class="case-hero"><a class="case-back" href="../index.html#project-archive">← 모든 프로젝트</a><p class="case-kicker">PROJECT 05 / 데이터 · 검색 · 졸업 프로젝트</p><h1>MarkLens</h1><p class="case-summary">이미지, 이름, 상품 정보를 바탕으로 유사 등록상표를 탐색하는 도구.</p><dl class="case-facts"><div><dt>기간</dt><dd>2026.03–</dd></div><div><dt>역할</dt><dd>데이터 · 백엔드</dd></div><div><dt>핵심 결과</dt><dd>1,100건 · 검색 API</dd></div></dl></div>
+<div class="case-hero"><a class="case-back" href="../index.html#project-archive">← 모든 프로젝트</a><p class="case-kicker">데이터 · 검색 · 졸업 프로젝트</p><h1>MarkLens</h1><p class="case-summary">이미지, 이름, 상품 정보를 바탕으로 유사 등록상표를 탐색하는 도구.</p><dl class="case-facts"><div><dt>기간</dt><dd>2026.03–</dd></div><div><dt>역할</dt><dd>데이터 · 백엔드</dd></div><div><dt>핵심 결과</dt><dd>1,100건 · 검색 API</dd></div></dl></div>
+<div class="case-film">
+  <div class="film still wide two" data-cut=".42"><div class="pin">
+    <div class="shot"><img src="../img/st/k1.webp?v=14" width="1672" height="941" alt="탁자를 가득 채운 상표 카드." loading="lazy" data-o="0:1" data-z="0:1.02,1:1.22"><img src="../img/st/k2.webp?v=14" width="1672" height="941" alt="비슷한 새싹 무늬 카드 다섯 장만 떠올라 밝게 빛난다." loading="lazy" data-o="0:0,.34:0,.52:1" data-z="0:1.02,1:1.22"></div>
+    <ol class="steps">
+      <li><h3>모읍니다</h3><p>공보에서 상표 이미지를 꺼내 출원번호, 등록 상태와 잇습니다. 이렇게 정리한 등록상표가 1,100건입니다.</p></li>
+      <li><h3>찾습니다</h3><p>OpenCLIP으로 이미지를 벡터로 바꾸고 FAISS로 가까운 것만 골라냅니다. 카드 무늬는 설명을 위해 새로 그렸습니다.</p></li>
+    </ol>
+  </div></div>
+</div>
 <section class="case-section">
 <h2><span>01</span> 출발점</h2><p>비슷한 로고를 찾는 것만으로는 상표 선택에 필요한 정보를 충분히 설명하기 어렵습니다. 졸업 프로젝트에서 이미지 유사도 검색과 출원 정보를 연결하고, 이미지 외 신호를 함께 검토하는 방향을 논의했습니다.</p>
 </section>
@@ -34,5 +44,6 @@
 <div class="case-return"><a class="btn" href="../index.html#project-archive">← 프로젝트 목록으로 돌아가기</a></div>
 </article>
 </main>
+<script src="../case.js?v=1"></script>
 </body>
 </html>
