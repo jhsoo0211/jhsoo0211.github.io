@@ -22,7 +22,7 @@ const films = $(".film:not(.still)").map(el => {
       while (order.length && got === mine) {
         const k = order.shift();
         try {
-          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=12`)).blob();
+          const b = await (await fetch(`img/${el.dataset.seq}/${String(k).padStart(3, "0")}.webp?v=13`)).blob();
           const m = await createImageBitmap(b, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: "high" });
           if (got !== mine) return m.close();
           mine[k] = m; ask();
@@ -79,25 +79,21 @@ function still(H) {
   }
 }
 
-// 지나온 길: 책상은 그대로 두고 창밖과 물건만 다음 시기로 바뀐다. 큰 숫자는 연월에 맞춰 굴러간다
+// 연대기: 줄을 따라 불빛이 내려가고, 불빛이 닿은 항목이 켜진다. 큰 숫자는 연월에 맞춰 굴러간다
 const life = (() => {
-  const el = document.querySelector(".road"), pics = [...el.querySelectorAll(".shot img")], says = [...el.querySelectorAll(".steps li")], n = pics.length;
-  const year = el.querySelector(".year"), dates = says.map(li => li.querySelector("time").textContent);
+  const el = document.getElementById("life"), line = el.querySelector(".line"), year = el.querySelector(".year"), rows = [...el.querySelectorAll("li")];
+  const dates = rows.map(li => li.querySelector("time").textContent);
   year.innerHTML = [...dates[0]].map(c => c === "." ? "<i>.</i>" : `<span><b>${[..."0123456789"].join("<br>")}</b></span>`).join("");
   const cols = [...year.querySelectorAll("b")];
-  let was = -1, eager = false;
+  let was = -1;
   return H => {
-    const r = el.getBoundingClientRect(); if (r.top > H * 2 || r.bottom < -H) return;
-    if (!eager) { eager = true; pics.forEach(m => m.loading = "eager"); }
-    const p = clamp(-r.top / (r.height - H)) * (n - .45), i = Math.min(n - 1, Math.floor(p)), k = i < n - 1 ? clamp((p - i - .55) / .45) : 0, now = i + (k > .4);
-    pics.forEach((m, j) => {
-      const on = j === i || j === i + 1 && k > 0, a = j === i ? 1 : k;
-      m.style.visibility = on ? "visible" : "hidden"; if (!on) return;
-      m.style.transform = `scale(${(1 + p / n * .22).toFixed(4)})`;
-      if (phone.matches) { m.style.opacity = a.toFixed(3); m.classList.remove("open"); }
-      else { m.style.opacity = 1; m.classList.toggle("open", a < 1); m.style.setProperty("--r", (a * 100).toFixed(1) + "%"); }
-    });
-    if (now !== was) { was = now; says.forEach((e, j) => e.classList.toggle("now", j === now)); [...dates[now].replace(".", "")].forEach((c, j) => cols[j].style.setProperty("--d", c)); }
+    const b = line.getBoundingClientRect(); if (b.top > H * 1.3 || b.bottom < -H * .3) return;
+    const R = rows.map(e => e.getBoundingClientRect()), at = H * (phone.matches ? .62 : .56), now = Math.max(0, R.findLastIndex(r => r.top < at));
+    line.style.setProperty("--y", Math.min(b.height, Math.max(0, at - b.top)).toFixed(1) + "px");
+    R.forEach((r, i) => { if (r.top < H * 1.2 && r.bottom > -H * .2) rows[i].style.setProperty("--k", ease(clamp((H - r.top) / (H * .5))).toFixed(3)); });
+    if (now === was) return; was = now;
+    rows.forEach((e, i) => { e.classList.toggle("now", i === now); e.classList.toggle("past", i < now); });
+    [...dates[now].replace(".", "")].forEach((c, i) => cols[i].style.setProperty("--d", c));
   };
 })();
 

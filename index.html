@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/day-fg.webp?v=12" as="image">
+<link rel="preload" href="img/day-fg.webp?v=13" as="image">
 <link rel="stylesheet" href="style.css?v=16">
 <link rel="stylesheet" href="projects.css?v=1">
 <script>{const c=document.documentElement.classList,q=matchMedia("(prefers-reduced-motion: reduce)").matches;let on="";try{on=localStorage.motion}catch{}if(q)c.add("calm");if(!q||on==="on")c.add("motion")}</script>
@@ -24,7 +24,7 @@
 <dialog id="toc" class="full" aria-labelledby="toc-t">
   <div class="tophead"><h2 id="toc-t">목차</h2><button class="btn" type="button" data-close>닫기</button></div>
   <div class="cols">
-    <ul class="go"><li><a href="#about">소개</a></li><li><a href="#life">지나온 길</a></li><li><a href="#didim">디딤</a></li><li><a href="#mycokit">MyCo-Kit</a></li><li><a href="#ifsave">IfSave</a></li><li><a href="#regrip">ReGrip</a></li><li><a href="#marklens">MarkLens</a></li><li><a href="#dearbloom">dearbloom</a></li><li><a href="#editor">공유 편집기</a></li><li><a href="#more">그 밖에 만든 것</a></li><li><button type="button" data-cv aria-haspopup="dialog">수상과 활동</button></li><li><a href="#project-archive">프로젝트 상세 목록</a></li><li><a href="#contact">연락처</a></li></ul>
+    <ul class="go"><li><a href="#about">소개</a></li><li><a href="#life">연대기</a></li><li><a href="#didim">디딤</a></li><li><a href="#mycokit">MyCo-Kit</a></li><li><a href="#ifsave">IfSave</a></li><li><a href="#regrip">ReGrip</a></li><li><a href="#marklens">MarkLens</a></li><li><a href="#dearbloom">dearbloom</a></li><li><a href="#editor">공유 편집기</a></li><li><a href="#more">그 밖에 만든 것</a></li><li><button type="button" data-cv aria-haspopup="dialog">수상과 활동</button></li><li><a href="#project-archive">프로젝트 상세 목록</a></li><li><a href="#contact">연락처</a></li></ul>
     <ul class="keys">
       <li><a href="#editor">백엔드</a><p>Java와 Spring Boot, Python과 FastAPI로 서버를 만듭니다. IfSave, MarkLens, 공유 편집기의 백엔드를 맡았습니다.</p></li>
       <li><a href="#ifsave">금융</a><p>쓴 돈을 투자와 비교하는 IfSave를 만들고, 기업뱅킹에 붙일 거래처 관리 기능을 기획했습니다.</p></li>
@@ -70,16 +70,16 @@
         <li><b>건국대학교 인권서포터즈</b><p>포스터·SNS 콘텐츠 기획 · 2025.08–12</p></li>
       </ol>
     </section>
-    <p class="tiny">첫 화면 뒤에 이어지는 일대기 그림은 이야기를 위해 새로 만든 것입니다.</p>
+    <p class="tiny">연대기의 책상, 가게, 알람 그림은 이야기를 위해 새로 만든 것입니다.</p>
   </div>
 </dialog>
 <button class="btn solid sway" type="button" id="sway">스크롤 모션 켜기</button>
 <main>
 <section id="home" class="scene hero">
-  <div class="sky"><img src="img/day-bg.webp?v=12" width="2560" height="1453" alt=""></div>
+  <div class="sky"><img src="img/day-bg.webp?v=13" width="2560" height="1453" alt=""></div>
   <h1><span class="vh">정현수</span><span class="big" aria-hidden="true">Hyunsu</span></h1>
-  <div class="hill"><img src="img/day-fg.webp?v=12" width="2560" height="1440" alt="동트기 전 서울이 내려다보이는 책상. 스탠드가 켜져 있고 작은 은색 컴퓨터가 돌아가고 있다."></div>
-  <div class="edge top"><span>정현수</span><nav aria-label="주요 메뉴"><a href="#about">소개</a><a href="#didim">프로젝트</a><a href="#life">지나온 길</a><a href="#contact">연락처</a></nav><span class="end"><a href="https://github.com/jhsoo0211">GitHub</a><button class="btn" type="button" data-toc aria-haspopup="dialog">목차</button></span></div>
+  <div class="hill"><img src="img/day-fg.webp?v=13" width="2560" height="1440" alt="동트기 전 서울이 내려다보이는 책상. 스탠드가 켜져 있고 작은 은색 컴퓨터가 돌아가고 있다."></div>
+  <div class="edge top"><span>정현수</span><nav aria-label="주요 메뉴"><a href="#about">소개</a><a href="#didim">프로젝트</a><a href="#life">연대기</a><a href="#contact">연락처</a></nav><span class="end"><a href="https://github.com/jhsoo0211">GitHub</a><button class="btn" type="button" data-toc aria-haspopup="dialog">목차</button></span></div>
   <ul class="edge l"><li>금융</li><li>백엔드</li><li>AI 검증</li></ul>
   <ul class="edge r"><li>창업</li><li>제품 기획</li><li>직접 운영</li></ul>
 </section>
@@ -91,20 +91,27 @@
   </div>
 </section>
 
-<section id="life" class="life" aria-label="지나온 길">
-  <div class="road"><div class="pin">
-    <div class="shot"><img src="img/st/l1.webp?v=12" width="1672" height="941" alt="해 뜨는 바다가 보이는 배 안의 책상. 손으로 쓴 기록장과 오래된 컴퓨터가 놓여 있다." loading="lazy"><img src="img/st/l2.webp?v=12" width="1672" height="941" alt="벚꽃 핀 교정이 보이는 도서관 책상." loading="lazy"><img src="img/st/l3.webp?v=12" width="1672" height="941" alt="비 오는 밤, 노트북과 메모지가 가득한 해커톤 책상." loading="lazy"><img src="img/st/l4.webp?v=12" width="1672" height="941" alt="버섯과 웃는 얼굴 몰드가 놓인 여름날의 작업대." loading="lazy"><img src="img/st/l5.webp?v=12" width="1672" height="941" alt="서울 야경이 보이는 책상. 스탠드 옆에 작은 은색 컴퓨터가 켜져 있다." loading="lazy"><img src="img/st/l6.webp?v=12" width="1672" height="941" alt="발표를 마친 강당의 연단. 꽃다발과 상패가 놓여 있다." loading="lazy"><img src="img/st/l7.webp?v=12" width="1672" height="941" alt="네온이 빛나는 도시가 보이는 호텔 책상. 카메라와 출입증이 놓여 있다." loading="lazy"></div>
-    <div class="year" aria-hidden="true"></div>
-    <ol class="steps">
-      <li><time datetime="2023-08">2023.08</time><h3>배의 기록을 바꿨습니다</h3><p>군 복무 중 메모장에 적던 배의 기록을 동료들과 시스템으로 옮겨 부대 표창을 받았습니다.</p></li>
-      <li><time datetime="2025-03">2025.03</time><h3>건국대학교로 왔습니다</h3><p>컴퓨터공학부에서 공부하며 11명이 함께 Android 앱 MORU를 만들었습니다.</p></li>
-      <li><time datetime="2025-06">2025.06</time><h3>해커톤에서 우수상을 받았습니다</h3><p>KUIT 5기 해커톤에 KUmmiT 팀으로 나갔습니다.</p></li>
-      <li><time datetime="2025-09">2025.09</time><h3>버섯으로 창업에 나섰습니다</h3><p>MyCo-Kit의 CTO를 맡았습니다. U300+ 성장트랙에 뽑혔고, 와디즈에서 목표의 169%를 모았습니다.</p></li>
-      <li><time datetime="2026-09">2026.09</time><h3>금융 서비스를 직접 운영합니다</h3><p>집에 둔 맥미니에서 IfSave를 돌립니다. 같은 해 AX인재전쟁에서 두 번 상위 10%에 들었습니다.</p></li>
-      <li><time datetime="2026-12">2026.12</time><h3>팀장으로 우수상을 받았습니다</h3><p>제주은행, 더존비즈온과 함께한 미래내일 일경험에서 디딤 팀을 이끌었습니다.</p></li>
-      <li><time datetime="2027-01">2027.01</time><h3>다음은 라스베이거스입니다</h3><p>KU 글로벌 스타트업 프런티어 3기로 CES 2027에 갑니다.</p><button class="btn" type="button" data-cv aria-haspopup="dialog">수상과 활동 전체 보기</button></li>
+<section id="life" class="life" aria-label="연대기">
+  <div class="year" aria-hidden="true"></div>
+  <div class="line">
+    <ol>
+      <li><div><figure><img src="img/tl/navy.webp?v=13" width="1280" height="720" alt="해 뜨는 바다가 보이는 배 안의 책상과 오래된 컴퓨터." loading="lazy"></figure><time datetime="2023-08">2023.08</time><h3>함정 기록 시스템</h3><p>군 복무 중 메모장에 적던 배의 기록을 동료들과 시스템으로 옮겼습니다. 부대 표창을 받았습니다.</p></div></li>
+      <li><a href="projects/moru.html"><figure><img src="img/tl/moru.webp?v=13" width="1280" height="720" alt="벚꽃 핀 교정이 보이는 책상 위의 노트북." loading="lazy"></figure><time datetime="2025-04">2025.04</time><h3>MORU</h3><p>11명이 함께 만든 Android 루틴 앱입니다. 루틴, 피드, 알림 화면을 맡았습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><div><figure><img src="img/tl/kuit.webp?v=13" width="1280" height="720" alt="비 오는 밤, 노트북 두 대와 메모지가 놓인 책상." loading="lazy"></figure><time datetime="2025-06">2025.06</time><h3>KUIT 해커톤</h3><p>KUmmiT 팀으로 나가 우수상을 받았습니다.</p></div></li>
+      <li><div><figure><img src="img/tl/ena.webp?v=13" width="1280" height="720" alt="영상 편집 화면과 콘티가 놓인 책상." loading="lazy"></figure><time datetime="2025-08">2025.08</time><h3>KT·ENA 서포터즈</h3><p>웹예능을 기획하고 생성형 AI로 티저를 만들어 발표했습니다.</p></div></li>
+      <li><a href="projects/mycokit.html"><figure><img src="img/tl/mycokit.webp?v=13" width="1280" height="720" alt="MyCo-Kit 상자와 워크북, 배지, 몰드, 완성품." loading="lazy"></figure><time datetime="2025-09">2025.09</time><h3>MyCo-Kit</h3><p>버섯 균사체를 키우는 교육 키트로 창업에 나섰습니다. CTO를 맡았고, 와디즈에서 목표의 169%를 모았습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/marklens.html"><figure><img src="img/tl/marklens.webp?v=13" width="1280" height="720" alt="수많은 상표 타일 가운데 닮은 다섯 개가 떠오른 모습." loading="lazy"></figure><time datetime="2026-03">2026.03</time><h3>MarkLens</h3><p>비슷한 등록상표를 그림으로 찾는 졸업 프로젝트입니다. 데이터와 검색 API를 맡았습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/sleepcare.html"><figure><img src="img/tl/sleepcare.webp?v=13" width="1280" height="720" alt="새벽 침대 옆에 놓인 작은 알람 시제품." loading="lazy"></figure><time datetime="2026-03">2026.03</time><h3>SleepCare</h3><p>수면 기록에 맞춰 깨우는 시각을 바꾸는 알람입니다. 4명이 함께 만들었습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/editor.html"><figure><img src="img/tl/editor.webp?v=13" width="1280" height="720" alt="노트북 두 대로 같은 문서를 고치는 두 사람의 손." loading="lazy"></figure><time datetime="2026-05">2026.05</time><h3>공유 편집기</h3><p>두 사람이 같은 줄을 동시에 고쳐도 순서가 꼬이지 않게 했습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/regrip.html"><figure><img src="img/tl/regrip.webp?v=13" width="1280" height="720" alt="손가락마다 센서를 붙인 흰 장갑." loading="lazy"></figure><time datetime="2026-06">2026.06</time><h3>ReGrip</h3><p>손가락에 준 힘으로 게임하는 손 재활 시제품입니다. 경기청년 갭이어에서 3명이 만들었습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/dearbloom.html"><figure><img src="img/tl/dearbloom.webp?v=13" width="1280" height="720" alt="꽃 사이에 세워 둔 dearbloom 화면 세 개." loading="lazy"></figure><time datetime="2026-08">2026.08</time><h3>dearbloom</h3><p>전하고 싶은 마음에 맞는 꽃과 카드 문장을 골라 주는 서비스를 혼자 만들었습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/ifsave.html"><figure><img src="img/tl/ifsave.webp?v=13" width="1280" height="720" alt="손에 든 휴대폰에 보이는 IfSave의 AI 답변." loading="lazy"></figure><time datetime="2026-09">2026.09</time><h3>IfSave</h3><p>쓴 돈을 투자와 예금에 견줘 보는 금융 서비스입니다. 집에 둔 맥미니에서 직접 운영합니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><a href="projects/didim.html"><figure><img src="img/tl/didim.webp?v=13" width="1280" height="720" alt="어두운 골목에서 혼자 불을 켠 가게 디딤." loading="lazy"></figure><time datetime="2026-10">2026.10</time><h3>디딤</h3><p>제주은행, 더존비즈온 과제에서 팀장을 맡아 12월에 우수상을 받았습니다.</p> <span class="more">자세히 보기</span></a></li>
+      <li><div><figure><img src="img/tl/ces.webp?v=13" width="1280" height="720" alt="밤의 라스베이거스가 내려다보이는 책상." loading="lazy"></figure><time datetime="2027-01">2027.01</time><h3>CES 2027</h3><p>KU 글로벌 스타트업 프런티어 3기로 라스베이거스에 갑니다.</p></div></li>
     </ol>
-  </div></div>
+    <i class="lamp" aria-hidden="true"></i>
+  </div>
+  <button class="btn" type="button" data-cv aria-haspopup="dialog">수상과 활동 전체 보기</button>
 </section>
 
 <section id="didim" class="peak didim-project">
@@ -136,7 +143,7 @@
 </section>
 
 <section id="mycokit" class="peak flip">
-  <div class="art"><div class="panel"><img src="img/mycokit-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/mycokit-cut.webp?v=12" width="2000" height="1200" alt="웃는 얼굴 모양으로 굳힌 MyCo-Kit 균사체 완성품과 그 뒤로 자란 느타리버섯." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/mycokit-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/mycokit-cut.webp?v=13" width="2000" height="1200" alt="웃는 얼굴 모양으로 굳힌 MyCo-Kit 균사체 완성품과 그 뒤로 자란 느타리버섯." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>MyCo-Kit</h2><p class="what">균사체가 자라는 과정을 직접 체험하는 자원순환 STEAM 교육 키트입니다.</p></div>
     <div class="txt"><p>건국대학교 인액터스에서 시작한 창업 프로젝트입니다. 팀의 CTO로 상품개발과 웹사이트, 제품 촬영을 맡았습니다.</p>
@@ -154,7 +161,7 @@
     </div>
   </section>
   <div class="film still side" data-cut=".34,.7"><div class="pin">
-    <div class="shot"><img src="img/st/m0.webp?v=12" width="1100" height="1100" alt="웃는 얼굴이 새겨진 빈 흰 몰드." loading="lazy" data-o="0:1,.8:1,.86:0" data-z="0:1"><img src="img/st/m1.webp?v=12" width="1100" height="1100" alt="몰드에 톱밥 배지를 채웠다." loading="lazy" data-o="0:1,.8:1,.86:0" data-z="0:1" data-r=".04:0,.24:1"><img src="img/st/m2.webp?v=12" width="1100" height="1100" alt="배지가 흰 균사로 덮였다." loading="lazy" data-o="0:1,.8:1,.88:0" data-z="0:1" data-r=".34:0,.64:1"><img src="img/st/m3.webp?v=12" width="1100" height="1100" alt="몰드에서 꺼낸 균사체 블록. 웃는 얼굴이 보인다." loading="lazy" data-o="0:0,.74:0,.86:1" data-z=".74:.94,1:1.04"></div>
+    <div class="shot"><img src="img/st/m0.webp?v=13" width="1100" height="1100" alt="웃는 얼굴이 새겨진 빈 흰 몰드." loading="lazy" data-o="0:1,.8:1,.86:0" data-z="0:1"><img src="img/st/m1.webp?v=13" width="1100" height="1100" alt="몰드에 톱밥 배지를 채웠다." loading="lazy" data-o="0:1,.8:1,.86:0" data-z="0:1" data-r=".04:0,.24:1"><img src="img/st/m2.webp?v=13" width="1100" height="1100" alt="배지가 흰 균사로 덮였다." loading="lazy" data-o="0:1,.8:1,.88:0" data-z="0:1" data-r=".34:0,.64:1"><img src="img/st/m3.webp?v=13" width="1100" height="1100" alt="몰드에서 꺼낸 균사체 블록. 웃는 얼굴이 보인다." loading="lazy" data-o="0:0,.74:0,.86:1" data-z=".74:.94,1:1.04"></div>
     <ol class="steps">
       <li><h3>섞습니다</h3><p>배지 배합과 수분, 공기가 통하는 정도를 바꿔 가며 세 번 실험했습니다.</p></li>
       <li><h3>키웁니다</h3><p>균사가 배지를 하얗게 채우면 단단해집니다. 이 과정을 집이나 교실에서 직접 보는 것이 키트의 핵심입니다.</p></li>
@@ -170,7 +177,7 @@
 </section>
 
 <section id="ifsave" class="peak">
-  <div class="art"><div class="panel"><img src="img/work-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/work-cut.webp?v=12" width="2000" height="1200" alt="한 손에 든 휴대폰. IfSave 화면이 배달비 156,000원을 S&amp;P 500에 넣었다면 184,080원이 됐다고 보여 준다. 옆에 커피 컵과 영수증이 있다." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/work-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/work-cut.webp?v=13" width="2000" height="1200" alt="한 손에 든 휴대폰. IfSave 화면이 배달비 156,000원을 S&amp;P 500에 넣었다면 184,080원이 됐다고 보여 준다. 옆에 커피 컵과 영수증이 있다." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>IfSave</h2><p class="what">과거 소비를 주식·예금과 비교하고, 다음 소비의 기준을 세우는 금융 서비스입니다.</p></div>
     <div class="txt"><p>2인 팀에서 기획, 백엔드, 금융 데이터, AI 연동을 맡았습니다. 제 맥미니에서 직접 운영합니다.</p>
@@ -202,7 +209,7 @@
     <p class="links"><a href="https://github.com/jhsoo0211/IfSave/blob/main/marketing/export/motion-v5-graph/IfSave_motion_graph_KO.mp4">최신 소개 영상 · 한국어 (저장소 권한 필요)</a><a href="https://github.com/jhsoo0211/IfSave/blob/main/marketing/export/motion-v5-graph/IfSave_motion_graph_EN.mp4">English video (repository access required)</a></p>
   </section>
   <div class="film still phone" data-cut=".33,.67"><div class="pin">
-    <div class="shot"><img src="img/st/i1.webp?v=12" width="2508" height="1412" alt="배달 음식 봉투 앞에 세워 둔 휴대폰. IfSave가 배달비 156,000원을 S&amp;P 500에 넣었다면 184,080원이라고 보여 준다." loading="lazy" data-o="0:1" data-z="0:1.06,.36:1"><img src="img/st/c1.webp?v=12" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.05:0,.14:1,.27:1,.32:0" data-z=".05:.92,.14:1"><img src="img/st/i2.webp?v=12" width="2508" height="1412" alt="책상에서 손에 든 휴대폰. AI 답변과 근거 숫자가 나란히 보인다." loading="lazy" data-o="0:0,.29:0,.37:1" data-z=".3:1.05,.7:1"><img src="img/st/c2.webp?v=12" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.4:0,.48:1,.61:1,.66:0" data-z=".4:.92,.48:1"><img src="img/st/i3.webp?v=12" width="2508" height="1412" alt="카페 탁자에 세워 둔 휴대폰. 카페는 한 달 3만 원까지라는 기준이 보인다." loading="lazy" data-o="0:0,.63:0,.71:1" data-z=".64:1.05,1:1"><img src="img/st/c3.webp?v=12" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.74:0,.83:1" data-z=".74:.92,.83:1"></div>
+    <div class="shot"><img src="img/st/i1.webp?v=13" width="2508" height="1412" alt="배달 음식 봉투 앞에 세워 둔 휴대폰. IfSave가 배달비 156,000원을 S&amp;P 500에 넣었다면 184,080원이라고 보여 준다." loading="lazy" data-o="0:1" data-z="0:1.06,.36:1"><img src="img/st/c1.webp?v=13" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.05:0,.14:1,.27:1,.32:0" data-z=".05:.92,.14:1"><img src="img/st/i2.webp?v=13" width="2508" height="1412" alt="책상에서 손에 든 휴대폰. AI 답변과 근거 숫자가 나란히 보인다." loading="lazy" data-o="0:0,.29:0,.37:1" data-z=".3:1.05,.7:1"><img src="img/st/c2.webp?v=13" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.4:0,.48:1,.61:1,.66:0" data-z=".4:.92,.48:1"><img src="img/st/i3.webp?v=13" width="2508" height="1412" alt="카페 탁자에 세워 둔 휴대폰. 카페는 한 달 3만 원까지라는 기준이 보인다." loading="lazy" data-o="0:0,.63:0,.71:1" data-z=".64:1.05,1:1"><img src="img/st/c3.webp?v=13" width="2508" height="1412" alt="" loading="lazy" data-o="0:0,.74:0,.83:1" data-z=".74:.92,.83:1"></div>
     <ol class="steps">
       <li><h3>비교합니다</h3><p>배달비 156,000원을 S&amp;P 500에 넣었다면 지금 얼마일지 계산합니다. 시세 공급자가 응답하지 않으면 저장해 둔 값으로 계산을 이어 갑니다.</p></li>
       <li><h3>대조합니다</h3><p>AI가 184,800원이라고 말하면 서버가 계산한 184,080원과 맞춰 봅니다. 다르면 한 번 다시 쓰게 하고, 그래도 틀리면 정해 둔 문장으로 바꿉니다. 틀린 숫자는 설명을 위한 예시입니다.</p></li>
@@ -220,7 +227,7 @@
 </section>
 
 <section id="regrip" class="peak flip">
-  <div class="art"><div class="panel"><img src="img/regrip-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/regrip-cut.webp?v=12" width="2000" height="1200" alt="손가락마다 센서를 붙인 흰 장갑. 뒤쪽 화면에 센서 신호가 그래프로 보인다." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/regrip-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/regrip-cut.webp?v=13" width="2000" height="1200" alt="손가락마다 센서를 붙인 흰 장갑. 뒤쪽 화면에 센서 신호가 그래프로 보인다." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>ReGrip</h2><p class="what">손가락에 준 힘으로 게임을 하고 훈련 기록을 남기는 손 재활 시제품입니다.</p></div>
     <div class="txt"><p>경기 청년 갭이어에서 만들었습니다. 웹 게임과 블루투스 센서 연결, 사람마다 다른 힘을 맞추는 보정, FastAPI 서버를 맡았습니다. 재활 효과는 아직 검증하지 않았습니다.</p>
@@ -229,7 +236,7 @@
     </div>
   </div>
   <div class="film side play" data-seq="play" data-n="96" data-cut="24,48,72"><div class="pin">
-    <div class="shot"><img src="img/play/018.webp?v=12" width="700" height="790" alt="ReGrip 게임 화면. 스크롤하면 풍선, 크레인, 리듬, 잠수함 게임이 차례로 진행된다." loading="lazy"><canvas width="700" height="790" aria-hidden="true"></canvas></div>
+    <div class="shot"><img src="img/play/018.webp?v=13" width="700" height="790" alt="ReGrip 게임 화면. 스크롤하면 풍선, 크레인, 리듬, 잠수함 게임이 차례로 진행된다." loading="lazy"><canvas width="700" height="790" aria-hidden="true"></canvas></div>
     <ol class="steps">
       <li><h3><a href="https://jhsoo0211.github.io/ReGrip/game-balloon.html">풍선</a></h3><p>쥐는 힘만큼 떠오릅니다. 초록 띠 안에 머물게 힘을 유지합니다.</p></li>
       <li><h3><a href="https://jhsoo0211.github.io/ReGrip/game-crane.html">크레인</a></h3><p>쥐고 버티면 캡슐을 집고, 천천히 놓으면 떨어뜨립니다.</p></li>
@@ -246,7 +253,7 @@
 </section>
 
 <section id="marklens" class="peak">
-  <div class="art"><div class="panel"><img src="img/marklens-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/marklens-cut.webp?v=12" width="2000" height="1200" alt="MarkLens 검색 결과를 비추는 돋보기. 비슷한 상표의 발음, 철자, 뜻 점수가 크게 보인다." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/marklens-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/marklens-cut.webp?v=13" width="2000" height="1200" alt="MarkLens 검색 결과를 비추는 돋보기. 비슷한 상표의 발음, 철자, 뜻 점수가 크게 보인다." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>MarkLens</h2><p class="what">이미지, 이름, 상품으로 비슷한 등록상표를 찾는 졸업 프로젝트입니다.</p></div>
     <div class="txt"><p>데이터와 백엔드를 맡았습니다. KIPRIS 등록상표를 모아 정리하고 FastAPI로 검색 서버를 만들었습니다.</p>
@@ -255,7 +262,7 @@
     </div>
   </div>
   <div class="film still wide two" data-cut=".42"><div class="pin">
-    <div class="shot"><img src="img/st/k1.webp?v=12" width="1672" height="941" alt="탁자를 가득 채운 상표 카드." loading="lazy" data-o="0:1" data-z="0:1.02,1:1.22"><img src="img/st/k2.webp?v=12" width="1672" height="941" alt="비슷한 새싹 무늬 카드 다섯 장만 떠올라 밝게 빛난다." loading="lazy" data-o="0:0,.34:0,.52:1" data-z="0:1.02,1:1.22"></div>
+    <div class="shot"><img src="img/st/k1.webp?v=13" width="1672" height="941" alt="탁자를 가득 채운 상표 카드." loading="lazy" data-o="0:1" data-z="0:1.02,1:1.22"><img src="img/st/k2.webp?v=13" width="1672" height="941" alt="비슷한 새싹 무늬 카드 다섯 장만 떠올라 밝게 빛난다." loading="lazy" data-o="0:0,.34:0,.52:1" data-z="0:1.02,1:1.22"></div>
     <ol class="steps">
       <li><h3>모읍니다</h3><p>공보에서 상표 이미지를 꺼내 출원번호, 등록 상태와 잇습니다. 이렇게 정리한 등록상표가 1,100건입니다.</p></li>
       <li><h3>찾습니다</h3><p>OpenCLIP으로 이미지를 벡터로 바꾸고 FAISS로 가까운 것만 골라냅니다. 카드 무늬는 설명을 위해 새로 그렸습니다.</p></li>
@@ -270,7 +277,7 @@
 </section>
 
 <section id="dearbloom" class="peak flip">
-  <div class="art"><div class="panel"><img src="img/dearbloom-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/dearbloom-cut.webp?v=12" width="2000" height="1200" alt="작약, 라넌큘러스, 아네모네, 델피니움을 가득 모은 꽃 더미." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/dearbloom-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/dearbloom-cut.webp?v=13" width="2000" height="1200" alt="작약, 라넌큘러스, 아네모네, 델피니움을 가득 모은 꽃 더미." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>dearbloom</h2><p class="what">받는 사람과 전하고 싶은 마음에 맞춰 꽃을 추천하는 웹 서비스입니다.</p></div>
     <div class="txt"><p>혼자 기획하고 AI 도구를 활용해 만들었습니다. 이유와 꽃말, 카드 문구를 함께 추천합니다. AI가 응답하지 않으면 미리 써 둔 문장으로 이어집니다.</p>
@@ -279,7 +286,7 @@
     </div>
   </div>
   <div class="film still wide pull" data-cut=""><div class="pin">
-    <div class="shot"><img src="img/st/t1.webp?v=12" width="2508" height="1412" alt="dearbloom 화면을 띄운 휴대폰 세 대. 받는 사람을 묻는 화면, 라넌큘러스 도감, 함께 보낼 편지 문구. 주변에 라넌큘러스와 작약이 놓여 있다." loading="lazy" data-o="0:1" data-z="0:2.1,.8:1" data-zm="0:1.12,1:1"></div>
+    <div class="shot"><img src="img/st/t1.webp?v=13" width="2508" height="1412" alt="dearbloom 화면을 띄운 휴대폰 세 대. 받는 사람을 묻는 화면, 라넌큘러스 도감, 함께 보낼 편지 문구. 주변에 라넌큘러스와 작약이 놓여 있다." loading="lazy" data-o="0:1" data-z="0:2.1,.8:1" data-zm="0:1.12,1:1"></div>
   </div></div>
   <div class="did"><h3>제가 한 일</h3>
     <ul>
@@ -290,7 +297,7 @@
 </section>
 
 <section id="editor" class="peak">
-  <div class="art"><div class="panel"><img src="img/editor-panel.webp?v=12" alt="" loading="lazy"></div><img class="cut" src="img/editor-cut.webp?v=12" width="2000" height="1200" alt="나란히 놓인 노트북 두 대로 두 사람이 같은 문서를 고친다. 한 사람이 쓰는 줄이 두 화면에서 붉게 잠겨 있다." loading="lazy"></div>
+  <div class="art"><div class="panel"><img src="img/editor-panel.webp?v=13" alt="" loading="lazy"></div><img class="cut" src="img/editor-cut.webp?v=13" width="2000" height="1200" alt="나란히 놓인 노트북 두 대로 두 사람이 같은 문서를 고친다. 한 사람이 쓰는 줄이 두 화면에서 붉게 잠겨 있다." loading="lazy"></div>
   <div class="cap">
     <div class="name"><h2>Shared<br>Editor</h2><p class="what">여러 사람이 같은 문서를 편집할 수 있는 분산 공유 편집기입니다. 같은 줄은 한 번에 한 사람만 수정할 수 있습니다.</p></div>
     <div class="txt"><p>분산 시스템 과목에서 만들었습니다. Spring 백엔드와 줄마다 순서를 정하는 Ricart–Agrawala 알고리즘을 맡았습니다.</p>
@@ -337,7 +344,7 @@
 </section>
 
 <section id="contact" class="scene dusk">
-  <div class="sky"><img src="img/dusk-bg.webp?v=12" width="2560" height="1440" alt="같은 도시의 밤. 창가 책상 위에 스탠드와 작은 컴퓨터가 켜져 있다." loading="lazy"></div>
+  <div class="sky"><img src="img/dusk-bg.webp?v=13" width="2560" height="1440" alt="같은 도시의 밤. 창가 책상 위에 스탠드와 작은 컴퓨터가 켜져 있다." loading="lazy"></div>
   <div class="call">
     <h2>금융 IT와 핀테크<br>백엔드에 관심이 있습니다.</h2>
     <p class="mail"><a class="btn solid" href="mailto:jhsoo0212@gmail.com">이메일 보내기</a><a href="https://github.com/jhsoo0211">GitHub</a><a href="https://www.linkedin.com/in/hyeonsuuu">LinkedIn</a></p>
@@ -345,7 +352,7 @@
   </div>
 </section>
 </main>
-<script src="main.js?v=12"></script>
+<script src="main.js?v=13"></script>
 
 </body>
 </html>
